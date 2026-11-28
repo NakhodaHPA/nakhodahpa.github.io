@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.840
+A photo service makes thumbnails every time someone opens a gallery.
+
+00:00:03.840 --> 00:00:06.849
+One moment, a single worker has enough capacity.
+
+00:00:06.849 --> 00:00:10.603
+The next, requests arrive faster than it can resize the images.
+
+00:00:10.603 --> 00:00:15.975
+A Kubernetes autoscaler that reads CPU usage has to wait for that change to reach its measurements.
+
+00:00:15.975 --> 00:00:20.244
+After it asks for more replicas, those replicas still need time to start.
+
+00:00:20.244 --> 00:00:25.388
+The delay between the first queued request and the arrival of additional capacity is the reaction gap.
+
+00:00:30.000 --> 00:00:34.073
+Keeping extra replicas ready can protect latency when arrivals jump.
+
+00:00:34.073 --> 00:00:37.867
+Those replicas also consume resources during the quiet intervals.
+
+00:00:37.867 --> 00:00:42.604
+To compare controllers, we count requests that fail or exceed the latency objective.
+
+00:00:42.604 --> 00:00:45.254
+We also integrate replica count over time.
+
+00:00:45.254 --> 00:00:50.254
+A utilization sweep shows how the result changes as we give a controller more or less headroom.
+
+00:00:55.000 --> 00:00:57.886
+Nakhoda reads the request rate at the service ingress.
+
+00:00:57.886 --> 00:01:02.527
+An offline profile maps requests per second to CPU demand for that service.
+
+00:01:02.527 --> 00:01:08.740
+When the observed rate rises, the controller uses the change in estimated demand to propose additional replicas.
+
+00:01:08.740 --> 00:01:13.868
+An optional short-horizon forecast can add capacity for growth that has yet to reach the service.
+
+00:01:13.868 --> 00:01:17.191
+CPU feedback continues to drive the reactive decision.
+
+00:01:17.191 --> 00:01:24.085
+It also calibrates the profile during steady periods, when the observed CPU signal can be aligned with the request rate.
+
+00:01:24.085 --> 00:01:29.296
+Kubernetes still applies replica bounds and scale policies as it brings the new workers online.
+
+00:01:40.000 --> 00:01:45.084
+The evaluation compares the controllers under a shared traffic schedule and latency objective.
+
+00:01:45.084 --> 00:01:52.453
+It includes native HPA, FastHPA with a shorter downscale window, and PredictiveHPA with linear regression.
+
+00:01:52.453 --> 00:01:58.806
+We also evaluate KEDA configured for request rate or tail latency, and the horizontal part of AutoPilot.
+
+00:01:58.806 --> 00:02:02.498
+The comparison reports reliability together with replica cost.
+
+00:02:45.000 --> 00:02:49.749
+The project site links to the paper, source code, and reproduction instructions.
+
+00:02:49.749 --> 00:02:53.736
+Open the measured replay to follow requests and replicas through a local run.
+
+00:02:53.736 --> 00:02:57.278
+The live demo lets you choose controllers and send a burst of your own.
+
