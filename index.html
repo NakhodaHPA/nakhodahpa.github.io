@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nakhoda is a request-informed horizontal autoscaler for Kubernetes.">
+  <title>Nakhoda</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap bar">
+      <nav aria-label="Sections"><a class="brand" href="#top">Nakhoda</a><a href="#demo">Demo</a><a href="#design">Design</a><a href="#results">Results</a><a href="#code">Code</a></nav>
+      <button type="button" id="theme">Light mode</button>
+    </div>
+  </div>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <h1>Nakhoda</h1>
+      <p class="lead">Feed-Forward Horizontal Autoscaling<br>for Bursty Request Traffic</p>
+      <p class="intro">A burst of requests can reach a Kubernetes service before its autoscaler sees the change in CPU usage. As requests queue, the controller still needs time to make a scaling decision and start new replicas.</p>
+      <p class="intro">Nakhoda uses arrivals at the ingress to estimate how much CPU the new requests need. It combines that estimate with CPU feedback to decide when to add replicas.</p>
+    </div>
+  </header>
+  <main>
+    <section class="wrap feature" aria-label="Measured demo replay">
+      <iframe src="replay/?embed=1" title="Recorded Nakhoda and native HPA comparison"></iframe>
+      <p class="caption">Recorded thumbnail traffic on a local Kubernetes cluster. Both methods receive the same photos at the same scheduled times. <a href="replay/">Open full replay</a></p>
+    </section>
+    <section class="wrap">
+      <h2>Why replicas arrive late</h2>
+      <p>Kubernetes can scale a deployment when CPU utilization crosses its target. Between the arrival of a burst and the point when new pods become Ready, the existing replicas handle the load. Keeping more capacity online can shorten queues, at the cost of more replica-seconds.</p>
+    </section>
+    <section class="wrap" id="design">
+      <h2>Design</h2>
+      <figure class="design">
+        <div class="pipeline"><span><strong>Ingress</strong><small>Recent request arrivals</small></span><span><strong>Capacity profile</strong><small>Estimate CPU demand</small></span><span><strong>Scale decision</strong><small>Add capacity within replica bounds</small></span></div>
+        <p>CPU measurements calibrate the profile and feed the reactive decision. The controller can also use a short-horizon forecast when one is available.</p>
+      </figure>
+    </section>
+    <section class="wrap" id="results">
+      <h2>Results from the live demo</h2>
+      <p>The table summarizes the recording above. It uses synthetic arrivals, CC0 photographs and Nakhoda’s observed-only configuration.</p>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Offered</th><th>SLO violations</th><th>Ready replica-s</th><th>Peak ready replicas</th></tr></thead><tbody id="results-rows"></tbody></table></div>
+      <p id="result-conditions" class="caption"></p>
+    </section>
+    <section class="wrap" id="demo">
+      <h2>Live demo</h2>
+      <p>Compare Kubernetes autoscalers during a burst in thumbnail requests. Nakhoda and native HPA are selected by default. FastHPA, PredictiveHPA linear, KEDA_RPS, KEDA_LAT and horizontal AutoPilot are available as additional methods.</p>
+      <div class="demo-links"><a class="button" id="live-link" href="https://github.com/NakhodaHPA/demo">Run the live demo</a><a class="button" href="replay/">Open measured replay</a><a href="teaser/">Watch the teaser draft</a></div>
+    </section>
+    <section class="wrap last" id="code">
+      <h2>Code</h2>
+      <ul class="repos">
+        <li><a href="https://github.com/NakhodaHPA/autoscaler">autoscaler</a><span>Nakhoda controller and capacity profile runtime</span></li>
+        <li><a href="https://github.com/NakhodaHPA/baselines">baselines</a><span>Comparison methods and configurations</span></li>
+        <li><a href="https://github.com/NakhodaHPA/experiments">experiments</a><span>Thumbnail workload and reproduction instructions</span></li>
+        <li><a href="https://github.com/NakhodaHPA/demo">demo</a><span>Local launcher, dashboard and measured replay</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
