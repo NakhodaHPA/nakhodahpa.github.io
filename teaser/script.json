@@ -1,0 +1,33 @@
+[
+  {
+    "start": 0, "end": 30, "title": "Why bursts get ahead of replicas",
+    "visual": ["Photos arrive in a burst", "Requests wait for available workers", "Kubernetes starts more replicas"],
+    "narration": "A photo service makes thumbnails every time someone opens a gallery. One moment, a single worker has enough capacity. The next, requests arrive faster than it can resize the images. A Kubernetes autoscaler that reads CPU usage has to wait for that change to reach its measurements. After it asks for more replicas, those replicas still need time to start. The delay between the first queued request and the arrival of additional capacity is the reaction gap."
+  },
+  {
+    "start": 30, "end": 55, "title": "Latency and replica cost",
+    "visual": ["More spare capacity can absorb a burst", "Idle replicas still consume resources", "Compare SLO violations and replica-seconds"],
+    "narration": "Keeping extra replicas ready can protect latency when arrivals jump. Those replicas also consume resources during the quiet intervals. To compare controllers, we count requests that fail or exceed the latency objective. We also integrate replica count over time. A utilization sweep shows how the result changes as we give a controller more or less headroom."
+  },
+  {
+    "start": 55, "end": 100, "title": "Use arrivals to inform scale-up",
+    "visual": ["Ingress request rate", "Service capacity profile", "Optional short-horizon forecast", "CPU feedback"],
+    "narration": "Nakhoda reads the request rate at the service ingress. An offline profile maps requests per second to CPU demand for that service. When the observed rate rises, the controller uses the change in estimated demand to propose additional replicas. An optional short-horizon forecast can add capacity for growth that has yet to reach the service. CPU feedback continues to drive the reactive decision. It also calibrates the profile during steady periods, when the observed CPU signal can be aligned with the request rate. Kubernetes still applies replica bounds and scale policies as it brings the new workers online."
+  },
+  {
+    "start": 100, "end": 125, "title": "The evaluation",
+    "visual": ["Same traffic schedule and latency objective", "Native HPA · FastHPA · PredictiveHPA linear", "KEDA_RPS · KEDA_LAT · horizontal AutoPilot"],
+    "narration": "The evaluation compares the controllers under a shared traffic schedule and latency objective. It includes native HPA, FastHPA with a shorter downscale window, and PredictiveHPA with linear regression. We also evaluate KEDA configured for request rate or tail latency, and the horizontal part of AutoPilot. The comparison reports reliability together with replica cost."
+  },
+  {
+    "start": 125, "end": 165, "title": "Results and robustness",
+    "visual": ["Insert the approved frontier plot", "Name the service and traffic conditions", "Describe one robustness experiment and its outcome"],
+    "narration": "",
+    "editorial": "Once the authors approve the figures, name the service and traffic conditions, identify the comparator on the frontier, and state the violation-rate and replica-seconds tradeoff with the reported uncertainty. Then name the robustness perturbation, the controller variant, and the measured effect. Reserve the last sentence for the condition under which the finding holds."
+  },
+  {
+    "start": 165, "end": 180, "title": "Paper, code and demo",
+    "visual": ["Paper and reproduction instructions", "Browser replay", "Local Kubernetes demo"],
+    "narration": "The project site links to the paper, source code, and reproduction instructions. Open the measured replay to follow requests and replicas through a local run. The live demo lets you choose controllers and send a burst of your own."
+  }
+]
