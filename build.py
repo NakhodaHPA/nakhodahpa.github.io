@@ -12,6 +12,7 @@ VIEWER_FILES = {
     "index.html", "style.css", "dashboard.js", "sample-recording.json", "summary.json", "LICENSE",
     "fonts/cmunss.otf", "fonts/cmunsx.otf", "fonts/OFL.txt",
 }
+VIEWER_ICONS = {"favicon.png", "icons.css", "icons.png"}
 
 
 def install_viewer(source, target):
@@ -22,10 +23,10 @@ def install_viewer(source, target):
             name = member.name.removeprefix("./")
             if member.isdir() and name in {".", "", "fonts"}:
                 continue
-            if not member.isfile() or name not in VIEWER_FILES or name in available:
+            if not member.isfile() or name not in VIEWER_FILES | VIEWER_ICONS or name in available:
                 raise ValueError(f"Unexpected archive member {name}.")
             available[name] = member
-        if available.keys() != VIEWER_FILES:
+        if available.keys() not in (VIEWER_FILES, VIEWER_FILES | VIEWER_ICONS):
             raise ValueError("The viewer archive is incomplete.")
         for name, member in available.items():
             destination = target / name
