@@ -16,7 +16,7 @@
   },
   {
     "start": 100, "end": 125, "title": "The evaluation",
-    "visual": ["Same traffic schedule and latency objective", "Native HPA · FastHPA · PredictiveHPA linear", "KEDA_RPS · KEDA_LAT · horizontal AutoPilot"],
+    "visual": ["Same traffic schedule and latency objective", "Native HPA, FastHPA and PredictiveHPA linear", "KEDA_RPS, KEDA_LAT and horizontal AutoPilot"],
     "narration": "The evaluation compares the controllers under a shared traffic schedule and latency objective. It includes native HPA, FastHPA with a shorter downscale window, and PredictiveHPA with linear regression. We also evaluate KEDA configured for request rate or tail latency, and the horizontal part of AutoPilot. The comparison reports reliability together with replica cost."
   },
   {
@@ -28,6 +28,6 @@
   {
     "start": 165, "end": 180, "title": "Paper, code and demo",
     "visual": ["Paper and reproduction instructions", "Browser replay", "Local Kubernetes demo"],
-    "narration": "The project site links to the paper, source code, and reproduction instructions. Open the measured replay to follow requests and replicas through a local run. The live demo lets you choose controllers and send a burst of your own."
+    "narration": "The project site has a recorded run and instructions for the live demo. In the live demo, you can choose the controllers and add a burst to the Huawei trace."
   }
 ]

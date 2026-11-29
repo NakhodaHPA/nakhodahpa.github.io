@@ -10,7 +10,7 @@ async function start() {
   const format = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   function show() {
     const section = script[current];
-    document.querySelector("#window").textContent = `${format(section.start)}–${format(section.end)}`;
+    document.querySelector("#window").textContent = `${format(section.start)} to ${format(section.end)}`;
     document.querySelector("#slide-title").textContent = section.title;
     document.querySelector("#script").textContent = section.narration || section.editorial;
     const visual = document.querySelector("#visual");

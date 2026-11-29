@@ -66,12 +66,9 @@ We also evaluate KEDA configured for request rate or tail latency, and the horiz
 00:01:58.806 --> 00:02:02.498
 The comparison reports reliability together with replica cost.
 
-00:02:45.000 --> 00:02:49.749
-The project site links to the paper, source code, and reproduction instructions.
+00:02:45.000 --> 00:02:48.658
+The project site has a recorded run and instructions for the live demo.
 
-00:02:49.749 --> 00:02:53.736
-Open the measured replay to follow requests and replicas through a local run.
-
-00:02:53.736 --> 00:02:57.278
-The live demo lets you choose controllers and send a burst of your own.
+00:02:48.658 --> 00:02:52.985
+In the live demo, you can choose the controllers and add a burst to the Huawei trace.
 
