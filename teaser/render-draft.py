@@ -104,7 +104,7 @@ def main():
         vtt = ROOT / "captions.vtt"
         vtt.write_text("\n".join(captions) + "\n")
         command("ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", video,
-                "-f", "concat", "-safe", "0", "-i", audio, "-i", vtt, "-t", "180",
+                "-f", "concat", "-safe", "0", "-i", audio, "-i", vtt, "-t", str(sections[-1]["end"]),
                 "-vf", "fps=24,format=yuv420p", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-c:s", "mov_text", "-movflags", "+faststart", ROOT / "review-cut.mp4")
 

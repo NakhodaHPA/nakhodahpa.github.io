@@ -33,26 +33,23 @@ We also integrate replica count over time.
 00:00:45.254 --> 00:00:50.254
 A utilization sweep shows how the result changes as we give a controller more or less headroom.
 
-00:00:55.000 --> 00:00:57.886
-Nakhoda reads the request rate at the service ingress.
+00:00:55.000 --> 00:00:57.572
+Nakhoda reads arrivals at the service ingress.
 
-00:00:57.886 --> 00:01:02.527
-An offline profile maps requests per second to CPU demand for that service.
+00:00:57.572 --> 00:01:03.142
+A capacity model profiled once per service converts increases in demand into replica increments.
 
-00:01:02.527 --> 00:01:08.740
-When the observed rate rises, the controller uses the change in estimated demand to propose additional replicas.
+00:01:03.142 --> 00:01:08.804
+An optional forecast with conformal upper bounds adds capacity for growth expected during pod startup.
 
-00:01:08.740 --> 00:01:13.868
-An optional short-horizon forecast can add capacity for growth that has yet to reach the service.
+00:01:08.804 --> 00:01:11.630
+Measured CPU utilization governs scale-down.
 
-00:01:13.868 --> 00:01:17.191
-CPU feedback continues to drive the reactive decision.
+00:01:11.630 --> 00:01:15.804
+Nakhoda cuts the stabilization window from 300 to 30 seconds.
 
-00:01:17.191 --> 00:01:24.085
-It also calibrates the profile during steady periods, when the observed CPU signal can be aligned with the request rate.
-
-00:01:24.085 --> 00:01:29.296
-Kubernetes still applies replica bounds and scale policies as it brings the new workers online.
+00:01:15.804 --> 00:01:19.981
+If a demand input fails, it falls back to utilization-based scaling.
 
 00:01:40.000 --> 00:01:45.084
 The evaluation compares the controllers under a shared traffic schedule and latency objective.
@@ -66,9 +63,9 @@ We also evaluate KEDA configured for request rate or tail latency, and the horiz
 00:01:58.806 --> 00:02:02.498
 The comparison reports reliability together with replica cost.
 
-00:02:45.000 --> 00:02:48.658
-The project site has a recorded run and instructions for the live demo.
+00:02:05.000 --> 00:02:07.503
+Replay the recorded comparison in your browser.
 
-00:02:48.658 --> 00:02:52.985
-In the live demo, you can choose the controllers and add a burst to the Huawei trace.
+00:02:07.503 --> 00:02:11.695
+To run it locally, follow the setup instructions on the project page.
 

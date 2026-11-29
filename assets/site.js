@@ -10,19 +10,19 @@ themeButton.onclick = () => {
   const light = document.documentElement.dataset.theme !== "light";
   localStorage.setItem("nakhoda-theme", light ? "light" : "dark");
   theme(light);
-  document.querySelector(".feature iframe").contentWindow.postMessage({theme: light ? "light" : "dark"}, location.origin);
 };
-if (["127.0.0.1", "localhost"].includes(location.hostname)) {
-  document.querySelector("#live-link").href = "http://127.0.0.1:17881/";
-}
 
 async function showResults() {
   const response = await fetch("replay/summary.json");
-  if (!response.ok) throw new Error("The recording summary could not load.");
+  if (!response.ok) throw new Error("Open the recorded run to view its results.");
   const result = await response.json();
-  for (const row of result.rows) {
+  for (const [method, , violations, cost] of result.rows) {
     const entry = document.createElement("tr");
-    for (const value of row) {
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = method;
+    entry.append(name);
+    for (const value of [violations, cost]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       entry.append(cell);
@@ -31,7 +31,6 @@ async function showResults() {
   }
   if (result.replica_metric === "ready") {
     document.querySelector("#replica-cost").textContent = "Ready replica-seconds";
-    document.querySelector("#replica-peak").textContent = "Peak Ready replicas";
   }
   document.querySelector("#result-conditions").textContent = result.conditions;
 }
