@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nakhoda is a request-informed horizontal autoscaler for Kubernetes.">
+  <meta name="description" content="Nakhoda adds replicas from ingress demand and removes them using measured CPU utilization.">
   <title>Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/icons.css">
@@ -13,54 +13,80 @@
 <body>
   <div class="topbar">
     <div class="wrap bar">
-      <nav aria-label="Sections"><a class="brand brand-mark" href="#top"><img src="assets/favicon.png" alt="">Nakhoda</a><a href="#demo">Demo</a><a href="#design">Design</a><a href="#results">Results</a><a href="#code">Code</a></nav>
+      <a class="brand brand-mark" href="#top"><img src="assets/favicon.png" alt="">Nakhoda</a>
+      <nav aria-label="Sections"><a href="#teaser">Teaser</a><a href="#design">Design</a><a href="#results">Results</a><a href="#demo">Run locally</a><a href="#code">Code</a></nav>
       <button type="button" id="theme">Light mode</button>
     </div>
   </div>
   <header class="hero" id="top">
     <div class="wrap">
       <h1>Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</h1>
-      <p class="intro">When traffic rises, a Kubernetes service can start to queue requests before CPU measurements trigger a scale-up. Nakhoda estimates incoming CPU demand from arrivals at the ingress. It uses that estimate and measured CPU usage to choose how many replicas to run.</p>
-      <div class="demo-links">
-        <a class="button hero-action" id="live-link" href="https://github.com/NakhodaHPA/demo" data-icon="activity">Run the live demo</a>
-        <a class="button" href="replay/" data-icon="replay">Open measured replay</a>
+      <p class="intro">Nakhoda uses incoming requests to add replicas and measured CPU utilization to remove them.</p>
+      <div class="actions">
+        <a class="button primary" href="#teaser" data-icon="play">Watch the teaser</a>
+        <a class="button" href="#demo" data-icon="code">Run locally</a>
       </div>
     </div>
   </header>
   <main>
-    <section class="wrap feature" aria-label="Measured demo replay">
-      <iframe src="replay/?embed=1" title="Recorded Nakhoda and native HPA comparison"></iframe>
-      <p class="caption">The replay follows requests to resize photos on a local Kubernetes cluster. <a href="replay/">Open full replay</a></p>
+    <section class="section" id="teaser">
+      <div class="wrap narrow">
+        <h2>Teaser</h2>
+        <video controls playsinline preload="none" poster="assets/teaser-poster.jpg" width="1280" height="720">
+          <source src="teaser/review-cut.mp4" type="video/mp4">
+          <track kind="captions" src="teaser/captions.vtt" srclang="en" label="English" default>
+          <a href="teaser/review-cut.mp4">Open the teaser video</a>
+        </video>
+      </div>
     </section>
-    <section class="wrap">
-      <h2>Scaling during a burst</h2>
-      <p>Existing replicas handle the burst until new pods become Ready. Leaving more replicas running between bursts can shorten queues. We measure that resource use in replica-seconds.</p>
+    <section class="section" id="design">
+      <div class="wrap narrow">
+        <h2>How Nakhoda scales</h2>
+        <p class="section-intro">CPU utilization rises after traffic arrives, and new pods still need time to start. Requests can miss their service-level objective (SLO) during that gap. Holding spare replicas between bursts raises resource use.</p>
+        <div class="design-grid">
+          <article><h3 data-icon="activity">Add replicas from demand</h3><p>We profile a capacity model for each service and use it to translate rising ingress traffic into extra replicas. The optional forecast uses conformal upper bounds to account for demand growth during pod startup.</p></article>
+          <article><h3 data-icon="bars">Remove replicas using CPU feedback</h3><p>The Kubernetes Horizontal Pod Autoscaler's CPU loop controls scale-down and handles missing demand inputs. Nakhoda uses a 30-second stabilization window, down from 300 seconds.</p></article>
+        </div>
+        <p class="note">The paper compares Nakhoda with six baselines using Kubernetes services and production traces, with and without timed bursts. It also tests capacity model errors and missing request counts.</p>
+      </div>
     </section>
-    <section class="wrap" id="design">
-      <h2>Design</h2>
-      <figure class="design">
-        <div class="pipeline"><span><strong>Ingress</strong><small>Recent request arrivals</small></span><span><strong>Capacity profile</strong><small>Estimate CPU demand</small></span><span><strong>Scale decision</strong><small>Add capacity within replica bounds</small></span></div>
-        <p>We use CPU measurements to calibrate the capacity profile and adjust the replica count. Nakhoda can also use a short-horizon forecast.</p>
-      </figure>
+    <section class="section" id="results">
+      <div class="wrap narrow">
+        <h2>Local demo results</h2>
+        <p class="section-intro">A recorded run on one Mac compares Nakhoda and native HPA on the same thumbnail requests.</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">SLO violations</th><th scope="col" id="replica-cost">Replica-seconds</th></tr></thead><tbody id="results-rows"></tbody></table></div>
+        <p id="result-conditions" class="note"></p>
+        <div class="actions"><a class="button" href="replay/" data-icon="replay">Open the recorded run</a></div>
+      </div>
     </section>
-    <section class="wrap" id="results">
-      <h2 data-icon="bars">Results from the live demo</h2>
-      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Offered</th><th>SLO violations</th><th id="replica-cost">Replica-seconds</th><th id="replica-peak">Peak replicas</th></tr></thead><tbody id="results-rows"></tbody></table></div>
-      <p id="result-conditions" class="caption"></p>
+    <section class="section" id="demo">
+      <div class="wrap narrow">
+        <h2>Run it locally</h2>
+        <p class="section-intro">Install Docker in Linux container mode, kubectl, and Python 3.12 or later. Place the four repositories below side by side and run these commands from the <code>demo</code> checkout. The first start builds the containers and downloads the photos.</p>
+        <div class="command-grid">
+          <article>
+            <h3>macOS or Linux</h3>
+            <dl><dt>Start</dt><dd><code>./demo.sh up</code></dd><dt>Shut down</dt><dd><code>./demo.sh down</code></dd></dl>
+          </article>
+          <article>
+            <h3>Windows PowerShell</h3>
+            <dl><dt>Start</dt><dd><code>./demo.ps1 up</code></dd><dt>Shut down</dt><dd><code>./demo.ps1 down</code></dd></dl>
+          </article>
+        </div>
+        <p>Keep the start command running. Open the dashboard and click <strong>Start run</strong>. Use <strong>Stop run</strong> to stop traffic. Run the shutdown command in a second terminal to remove the cluster.</p>
+        <div class="actions"><a class="button primary" href="http://127.0.0.1:17881/" data-icon="activity">Open the local dashboard</a><a href="https://github.com/NakhodaHPA/demo#run-the-demo">Full setup guide</a></div>
+      </div>
     </section>
-    <section class="wrap" id="demo">
-      <h2>Live demo</h2>
-      <p>Replay a Huawei Cloud trace as requests for JPEG thumbnails. Start with Nakhoda and native HPA or select from all seven methods. Enable WaveSurfer for scheduled bursts or add a burst during the run.</p>
-      <a href="teaser/" data-icon="play">Watch the teaser draft</a>
-    </section>
-    <section class="wrap last" id="code">
-      <h2 data-icon="code">Code</h2>
-      <ul class="repos">
-        <li><a href="https://github.com/NakhodaHPA/autoscaler">autoscaler</a><span>Nakhoda controller and capacity profile runtime</span></li>
-        <li><a href="https://github.com/NakhodaHPA/baselines">baselines</a><span>Comparison methods and configurations</span></li>
-        <li><a href="https://github.com/NakhodaHPA/experiments">experiments</a><span>Thumbnail workload and reproduction instructions</span></li>
-        <li><a href="https://github.com/NakhodaHPA/demo">demo</a><span>Local launcher, dashboard and measured replay</span></li>
-      </ul>
+    <section class="section" id="code">
+      <div class="wrap narrow">
+        <h2>Code</h2>
+        <ul class="repos">
+          <li><a href="https://github.com/NakhodaHPA/autoscaler">autoscaler</a><span>Nakhoda controller</span></li>
+          <li><a href="https://github.com/NakhodaHPA/baselines">baselines</a><span>Comparison controllers</span></li>
+          <li><a href="https://github.com/NakhodaHPA/experiments">experiments</a><span>Workloads and reproduction instructions</span></li>
+          <li><a href="https://github.com/NakhodaHPA/demo">demo</a><span>Local runner and dashboard</span></li>
+        </ul>
+      </div>
     </section>
   </main>
 </body>
