@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Nakhoda is a request-informed horizontal autoscaler for Kubernetes.">
   <title>Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/icons.css">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/site.js"></script>
 </head>
 <body>
   <div class="topbar">
     <div class="wrap bar">
-      <nav aria-label="Sections"><a class="brand" href="#top">Nakhoda</a><a href="#demo">Demo</a><a href="#design">Design</a><a href="#results">Results</a><a href="#code">Code</a></nav>
+      <nav aria-label="Sections"><a class="brand brand-mark" href="#top"><img src="assets/favicon.png" alt="">Nakhoda</a><a href="#demo">Demo</a><a href="#design">Design</a><a href="#results">Results</a><a href="#code">Code</a></nav>
       <button type="button" id="theme">Light mode</button>
     </div>
   </div>
@@ -19,6 +21,10 @@
     <div class="wrap">
       <h1>Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</h1>
       <p class="intro">When traffic rises, a Kubernetes service can start to queue requests before CPU measurements trigger a scale-up. Nakhoda estimates incoming CPU demand from arrivals at the ingress. It uses that estimate and measured CPU usage to choose how many replicas to run.</p>
+      <div class="demo-links">
+        <a class="button hero-action" id="live-link" href="https://github.com/NakhodaHPA/demo" data-icon="activity">Run the live demo</a>
+        <a class="button" href="replay/" data-icon="replay">Open measured replay</a>
+      </div>
     </div>
   </header>
   <main>
@@ -38,17 +44,17 @@
       </figure>
     </section>
     <section class="wrap" id="results">
-      <h2>Results from the live demo</h2>
+      <h2 data-icon="bars">Results from the live demo</h2>
       <div class="table-wrap"><table><thead><tr><th>Method</th><th>Offered</th><th>SLO violations</th><th id="replica-cost">Replica-seconds</th><th id="replica-peak">Peak replicas</th></tr></thead><tbody id="results-rows"></tbody></table></div>
       <p id="result-conditions" class="caption"></p>
     </section>
     <section class="wrap" id="demo">
       <h2>Live demo</h2>
       <p>Replay a Huawei Cloud trace as requests for JPEG thumbnails. Start with Nakhoda and native HPA or select from all seven methods. Enable WaveSurfer for scheduled bursts or add a burst during the run.</p>
-      <div class="demo-links"><a class="button" id="live-link" href="https://github.com/NakhodaHPA/demo">Run the live demo</a><a class="button" href="replay/">Open measured replay</a><a href="teaser/">Watch the teaser draft</a></div>
+      <a href="teaser/" data-icon="play">Watch the teaser draft</a>
     </section>
     <section class="wrap last" id="code">
-      <h2>Code</h2>
+      <h2 data-icon="code">Code</h2>
       <ul class="repos">
         <li><a href="https://github.com/NakhodaHPA/autoscaler">autoscaler</a><span>Nakhoda controller and capacity profile runtime</span></li>
         <li><a href="https://github.com/NakhodaHPA/baselines">baselines</a><span>Comparison methods and configurations</span></li>

@@ -13,3 +13,7 @@ h2{font-size:35px;margin:0 0 12px;line-height:1.17}section p{margin:0 0 12px}.de
 .demo-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:480px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
 .repos{list-style:none;padding:0;margin:0;display:grid;gap:7px}.repos li{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}.repos a{font-weight:700;min-width:125px}.repos span{color:var(--muted)}.last{padding-bottom:65px}
 @media(max-width:650px){:root{font-size:17px}.wrap{padding-inline:16px}.bar{padding-block:7px}.pipeline{grid-template-columns:1fr}.feature iframe{height:800px}nav{gap:10px}}
+
+.hero .demo-links { margin-top: 18px; }
+.hero-action { border-color: var(--accent); }
+h2[data-icon]::before { color: var(--accent); }
