@@ -3,7 +3,9 @@
 const themeButton = document.querySelector("#theme");
 function theme(light) {
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  themeButton.textContent = light ? "Dark mode" : "Light mode";
+  themeButton.dataset.icon = light ? "moon" : "sun";
+  themeButton.title = light ? "Switch to dark mode" : "Switch to light mode";
+  themeButton.setAttribute("aria-label", themeButton.title);
 }
 theme(localStorage.getItem("nakhoda-theme") === "light");
 themeButton.onclick = () => {
