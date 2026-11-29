@@ -1,0 +1,31 @@
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+}
+
+.brand-mark img {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+[data-icon]::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .4em;
+  vertical-align: -.125em;
+  background: currentColor;
+  mask: url("icons.png") var(--icon-position, 0%) center / 900% 100% no-repeat;
+}
+
+[data-icon="play"] { --icon-position: 12.5%; }
+[data-icon="pause"] { --icon-position: 25%; }
+[data-icon="table"] { --icon-position: 37.5%; }
+[data-icon="bars"] { --icon-position: 50%; }
+[data-icon="clock"] { --icon-position: 62.5%; }
+[data-icon="burst"] { --icon-position: 75%; }
+[data-icon="code"] { --icon-position: 87.5%; }
+[data-icon="replay"] { --icon-position: 100%; }
