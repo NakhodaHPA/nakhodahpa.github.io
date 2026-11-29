@@ -88,6 +88,7 @@ code { font-size: .88em; }
 .repos a { font-weight: 700; min-width: 115px; }
 .repos span { color: var(--muted); }
 @media (max-width: 640px) {
+  html { scroll-padding-top: 110px; }
   :root { font-size: 17px; }
   .bar { padding-block: 8px; }
   .bar nav { order: 3; width: 100%; }
