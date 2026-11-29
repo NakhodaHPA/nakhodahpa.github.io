@@ -29,6 +29,10 @@ async function showResults() {
     }
     document.querySelector("#results-rows").append(entry);
   }
+  if (result.replica_metric === "ready") {
+    document.querySelector("#replica-cost").textContent = "Ready replica-seconds";
+    document.querySelector("#replica-peak").textContent = "Peak Ready replicas";
+  }
   document.querySelector("#result-conditions").textContent = result.conditions;
 }
 showResults().catch(error => { document.querySelector("#result-conditions").textContent = error.message; });
