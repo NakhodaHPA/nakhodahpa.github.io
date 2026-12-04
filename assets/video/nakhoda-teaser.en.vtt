@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.559
+Cloud services add replicas when load rises.
+
+2
+00:00:03.671 --> 00:00:10.227
+But the Kubernetes autoscaler reacts to utilization, and utilization rises after a burst has begun.
+
+3
+00:00:10.339 --> 00:00:15.758
+New pods then need a minute or more to start. In this gap, requests slow down or fail.
+
+4
+00:00:15.870 --> 00:00:20.627
+Operators hide the gap by keeping spare replicas for minutes after each burst.
+
+5
+00:00:20.739 --> 00:00:24.320
+That costs money, and a shorter hold brings the gap back.
+
+6
+00:00:24.432 --> 00:00:32.916
+Other autoscalers act earlier, but one signal adds and removes replicas. When it is wrong, the service loses replicas it still needs.
+
+7
+00:00:33.028 --> 00:00:36.310
+We present Nakhoda, Persian for a ship's captain.
+
+8
+00:00:36.422 --> 00:00:41.016
+Nakhoda adds replicas on the request rate, the earliest signal of a burst,
+
+9
+00:00:41.128 --> 00:00:45.792
+and removes them on utilization, the signal that measures the work on the pods.
+
+10
+00:00:45.904 --> 00:00:50.693
+The Lookout turns the growth in requests into replicas, with a capacity model.
+
+11
+00:00:50.805 --> 00:00:56.939
+The Anchor, our port of the Kubernetes rule, can always add replicas, and it alone removes them.
+
+12
+00:00:57.051 --> 00:01:01.027
+So thirty seconds of hold are enough, down from five minutes.
+
+13
+00:01:01.139 --> 00:01:09.253
+Here are three runs on our cluster. HPA holds its peak, FastHPA reacts late, and Nakhoda follows the bursts.
+
+14
+00:01:09.365 --> 00:01:17.396
+Against six autoscalers, on five services and three production traces, Nakhoda stays under four percent of violations,
+
+15
+00:01:17.508 --> 00:01:23.090
+and uses up to fifty percent fewer pod-seconds than the cheapest baseline that is as reliable.
+
+16
+00:01:23.202 --> 00:01:28.597
+With a wrong capacity model or a lost request rate, it keeps scaling on utilization.
+
+17
+00:01:28.709 --> 00:01:33.244
+Please read the paper, try the Storm Lab, and run the demo on your laptop.
