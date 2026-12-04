@@ -11,13 +11,24 @@
     css: (name) => getComputedStyle(root).getPropertyValue(name).trim(),
     onTheme: [],
     methods: {
-      NakhodaSlo: { name: "Nakhoda", v: "--m-nakhoda", note: "30 s window", shape: "circle" },
-      HPA: { name: "HPA", v: "--m-hpa", note: "300 s window", shape: "square" },
-      Fast30HPA: { name: "FastHPA", v: "--m-fasthpa", note: "30 s window", shape: "tri" },
+      NakhodaSlo: { name: "Nakhoda", v: "--m-nakhoda", shape: "circle" },
+      HPA: { name: "HPA", v: "--m-hpa", shape: "square" },
+      Fast30HPA: { name: "FastHPA", v: "--m-fasthpa", shape: "tri" },
       Autopilot: { name: "Autopilot", v: "--m-autopilot", shape: "diamond" },
       "PHPA-Linear": { name: "PredictiveHPA", v: "--m-phpa", shape: "tridown" },
       KEDAReq: { name: "KEDA, request rate", v: "--m-keda-rps", shape: "plus" },
       KEDALatency: { name: "KEDA, latency", v: "--m-keda-lat", shape: "cross" },
+    },
+    // Vertical bars that can grow: items are {label, color, value, text}.
+    vbars(el, o) {
+      if (!el._vb) {
+        el.className = "vb" + (o.hatched ? " hatched" : "");
+        el.innerHTML = (o.title ? '<div class="vb-title">' + o.title + "</div>" : "") + '<div class="vb-plot">' + o.items.map((it) => '<div class="vb-col"><span class="vb-val"></span><span class="vb-bar" style="--c:' + it.color + '"></span></div>').join("") +
+          '</div><div class="vb-labels">' + o.items.map((it) => "<span>" + it.label + "</span>").join("") + "</div>";
+        el._vb = { vals: el.querySelectorAll(".vb-val"), bars: el.querySelectorAll(".vb-bar") };
+      }
+      const max = o.max || Math.max(1e-9, ...o.items.map((it) => it.value));
+      o.items.forEach((it, i) => { el._vb.vals[i].textContent = it.text; el._vb.bars[i].style.setProperty("--h", Math.max(0, Math.min(100, (it.value / max) * 82)) + "%"); });
     },
     fmt: (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }),
   };
@@ -100,6 +111,7 @@
       }
     });
     const bib = $("#bibtex code"); if (bib) bib.textContent = bibtex(shown);
+    const rel = $("#related"); if (rel) { const txt = shown ? (decode().related_bib || "") : ""; rel.hidden = !txt; $("#related-bib code").textContent = txt; }
     const bundle = $("#bundle"); if (bundle) bundle.hidden = shown || !bundle.dataset.ready;
   }
   function setIdentity(v) { root.dataset.identity = v; root.dataset.asked = "yes"; store("nakhoda-identity", v); applyIdentity(); $("#blind").hidden = true; }
@@ -146,18 +158,15 @@
     el.addEventListener("pointerleave", () => hot(el.dataset.d, false));
   });
 
-  // ---------- the demo table, filled from the recorded run ----------
-  const demo = window.NAKHODA_DEMO;
-  if (demo && demo.rows) {
-    const t = $("#demo-table");
-    t.innerHTML = "<thead><tr><th>Controller</th><th class='num'>Requests</th><th class='num'>Violations</th><th class='num'>Violation rate</th><th class='num'>Pod-seconds</th></tr></thead><tbody>" +
-      demo.rows.map((r) => "<tr" + (r.ours ? " class='ours'" : "") + "><td>" + esc(r.name) + "</td><td class='num'>" + NK.fmt(r.offered) + "</td><td class='num'>" + NK.fmt(r.violations) +
-        "</td><td class='num'>" + r.rate.toFixed(2) + "%</td><td class='num'>" + NK.fmt(r.pod_seconds) + "</td></tr>").join("") + "</tbody>";
-    $("#demo-caption").textContent = demo.caption || "";
-    $("#demo-table-wrap").hidden = false;
-  }
+  // ---------- the paper button ----------
+  let toastTimer = 0;
+  $("#paper-btn").addEventListener("click", () => {
+    const url = window.NAKHODA_PAPER_URL; if (url) { location.href = url; return; }
+    const t = $("#toast"); t.textContent = "The paper is coming to arXiv soon. This button opens it once it is online."; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 4200);
+  });
 
   // ---------- entrance ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".section .kicker, .section h2, .section .sub, .crew .card, .stat, .findings article, .frontier, .tick, .lab, .arch, .gapfig, .runbox").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  $$(".section h2, .section .sub, .crew .card, .panel, .tick, .lab, .arch, .gapfig, .runbox").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 })();

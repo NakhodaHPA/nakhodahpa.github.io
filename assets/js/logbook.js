@@ -19,13 +19,14 @@
     }
     const meta = NK.methods[m];
     const el = document.createElement("div"); el.className = "lb-lane"; el.style.setProperty("--c", "var(" + meta.v + ")");
-    el.innerHTML = '<canvas aria-label="' + meta.name + ': request rate, replicas and violations over time" role="img"></canvas>' +
-      '<div class="lb-side"><span class="lb-name"><i></i>' + meta.name + '</span><span class="lb-note">' + meta.note + "</span>" +
-      '<span class="lb-kv">replicas <b data-k="r"></b></span><span class="lb-kv">pod-seconds <b data-k="p"></b></span><span class="lb-kv">violations <b data-k="v"></b></span></div>';
+    el.innerHTML = '<canvas aria-label="' + meta.name + ': request rate, replicas and violations over time" role="img"></canvas><span class="lb-name">' + meta.name + "</span>";
     lanesEl.appendChild(el);
     const cv = el.querySelector("canvas");
-    return { m, run, pod, vio, req, meta, cv, g: cv.getContext("2d"), out: { r: el.querySelector('[data-k="r"]'), p: el.querySelector('[data-k="p"]'), v: el.querySelector('[data-k="v"]') } };
+    return { m, run, pod, vio, req, meta, cv, g: cv.getContext("2d") };
   });
+  const barsEl = document.getElementById("lb-bars"), costEl = document.createElement("div"), vioEl = document.createElement("div");
+  barsEl.append(costEl, vioEl);
+  const costMax = Math.max(...lanes.map((L) => L.pod[T])), vioMax = Math.max(...lanes.map((L) => (100 * L.vio[T]) / L.req[T])) * 1.6;
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -67,11 +68,10 @@
       // playhead
       g.strokeStyle = text; g.globalAlpha = .55; g.lineWidth = 1; g.beginPath(); g.moveTo(x(t) + .5, top); g.lineTo(x(t) + .5, h - padB + 14); g.stroke(); g.globalAlpha = 1;
       g.fillStyle = col; g.beginPath(); g.arc(x(t), yRep(L.run.replicas[now]), 3.6, 0, 7); g.fill();
-      L.out.r.textContent = L.run.replicas[now];
-      L.out.p.textContent = NK.fmt(L.pod[now]);
-      const rate = L.req[now] > 0 ? (100 * L.vio[now]) / L.req[now] : 0;
-      L.out.v.textContent = rate.toFixed(1) + "%";
     });
+    const item = (L, value, text) => ({ label: L.meta.name, color: "var(" + L.meta.v + ")", value, text });
+    NK.vbars(costEl, { title: "Cost (thousand pod-s)", max: costMax, items: lanes.map((L) => item(L, L.pod[now], (L.pod[now] / 1000).toFixed(1))) });
+    NK.vbars(vioEl, { title: "SLO violations", hatched: true, max: vioMax, items: lanes.map((L) => { const r = L.req[now] > 0 ? (100 * L.vio[now]) / L.req[now] : 0; return item(L, r, r.toFixed(1) + "%"); }) });
     clock.textContent = now; scrub.value = now;
   }
 
