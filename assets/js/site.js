@@ -1,0 +1,163 @@
+// Theme, identity cover, navigation and small helpers shared by the page.
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+  // Colors of the current theme, for the canvas drawings.
+  window.NK = {
+    css: (name) => getComputedStyle(root).getPropertyValue(name).trim(),
+    onTheme: [],
+    methods: {
+      NakhodaSlo: { name: "Nakhoda", v: "--m-nakhoda", note: "30 s window", shape: "circle" },
+      HPA: { name: "HPA", v: "--m-hpa", note: "300 s window", shape: "square" },
+      Fast30HPA: { name: "FastHPA", v: "--m-fasthpa", note: "30 s window", shape: "tri" },
+      Autopilot: { name: "Autopilot", v: "--m-autopilot", shape: "diamond" },
+      "PHPA-Linear": { name: "PredictiveHPA", v: "--m-phpa", shape: "tridown" },
+      KEDAReq: { name: "KEDA, request rate", v: "--m-keda-rps", shape: "plus" },
+      KEDALatency: { name: "KEDA, latency", v: "--m-keda-lat", shape: "cross" },
+    },
+    fmt: (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }),
+  };
+
+  // ---------- theme ----------
+  const themeBtn = $("#theme");
+  function labelTheme() {
+    const t = root.dataset.theme === "light" ? "Switch to the dark theme" : "Switch to the light theme";
+    themeBtn.setAttribute("aria-label", t); themeBtn.title = t;
+  }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    store("nakhoda-theme", root.dataset.theme); labelTheme(); speckle();
+    NK.onTheme.forEach((f) => f());
+  });
+  labelTheme();
+
+  // ---------- identity cover ----------
+  // The identity data is encoded in assets/data/identity.js and is decoded only when the
+  // visitor asks for it. While it is covered, the names are absent from the document.
+  let ident = null;
+  function decode() {
+    if (ident) return ident;
+    const bin = atob(window.NAKHODA_ID.split("").reverse().join(""));
+    ident = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    return ident;
+  }
+  function speckle() {
+    // Two tiles of fine dots that drift over each other, like the spoiler cover of a messenger.
+    const ink = root.dataset.theme === "dark" ? "236,234,246" : "23,20,43";
+    const tile = (seed, n) => {
+      const c = document.createElement("canvas"); c.width = c.height = 96;
+      const g = c.getContext("2d"); let s = seed;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < n; i++) {
+        g.fillStyle = "rgba(" + ink + "," + (0.25 + rnd() * 0.6).toFixed(2) + ")";
+        const r = 0.5 + rnd() * 0.9; g.beginPath(); g.arc(rnd() * 96, rnd() * 96, r, 0, 7); g.fill();
+      }
+      return "url(" + c.toDataURL() + ")";
+    };
+    root.style.setProperty("--speckle-a", tile(7, 420));
+    root.style.setProperty("--speckle-b", tile(91, 300));
+  }
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const TITLE = "Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler";
+  function bibtex(shown) {
+    const d = shown ? decode() : null;
+    return "@misc{" + (shown ? d.bibtex_key : "nakhoda2027") + ",\n" +
+      "  author = {" + (shown ? d.bibtex_authors : "Anonymous Author(s)") + "},\n" +
+      "  title  = {" + TITLE + "},\n" +
+      "  year   = {2026},\n" +
+      "  note   = {Under review}\n}";
+  }
+  function applyIdentity() {
+    const shown = root.dataset.identity === "shown";
+    const idBtn = $("#identity");
+    idBtn.setAttribute("aria-pressed", String(shown));
+    const lab = shown ? "Author details are shown. Cover them" : "Author details are covered. Show them";
+    idBtn.setAttribute("aria-label", lab); idBtn.title = lab;
+    $(".icon-label", idBtn).textContent = shown ? "Authors shown" : "Authors covered";
+    $$(".idc").forEach((el) => {
+      el.style.setProperty("--w", el.dataset.w || 20);
+      if (!shown) { el.textContent = ""; el.title = "Covered for double-blind review"; el.setAttribute("aria-label", "covered for double-blind review"); return; }
+      const d = decode(); el.removeAttribute("title"); el.removeAttribute("aria-label");
+      if (el.dataset.id === "authors") {
+        const many = d.affiliations.length > 1;
+        el.innerHTML = d.authors.map((a) => esc(a.name) + (many ? "<sup>" + a.aff.join(",") + "</sup>" : "")).join(", ");
+      } else if (el.dataset.id === "affiliations") {
+        const many = d.affiliations.length > 1;
+        el.innerHTML = d.affiliations.map((a, i) => (many ? "<sup>" + (i + 1) + "</sup>" : "") + esc(a)).join(" &nbsp; ");
+      } else el.textContent = d[el.dataset.id] || "";
+    });
+    $$(".idlink").forEach((a) => {
+      if (!a.dataset.label) a.dataset.label = a.textContent;
+      if (shown) {
+        a.href = decode().repos[a.dataset.id]; a.textContent = a.dataset.label; a.removeAttribute("title"); a.rel = "noreferrer";
+      } else {
+        a.href = "#code"; a.title = "The link is covered for double-blind review";
+        a.innerHTML = esc(a.dataset.label) + ' <span class="cover" style="--w:9" aria-hidden="true"></span>';
+      }
+    });
+    const bib = $("#bibtex code"); if (bib) bib.textContent = bibtex(shown);
+    const bundle = $("#bundle"); if (bundle) bundle.hidden = shown || !bundle.dataset.ready;
+  }
+  function setIdentity(v) { root.dataset.identity = v; root.dataset.asked = "yes"; store("nakhoda-identity", v); applyIdentity(); $("#blind").hidden = true; }
+  $("#identity").addEventListener("click", () => setIdentity(root.dataset.identity === "shown" ? "covered" : "shown"));
+  $$("#blind [data-identity]").forEach((b) => b.addEventListener("click", () => setIdentity(b.dataset.identity)));
+  speckle(); applyIdentity();
+  if (root.dataset.asked === "no") $("#blind").hidden = false;
+  // The anonymized bundle is offered only if it has been built into the site.
+  fetch("assets/nakhoda-anonymous-source.zip", { method: "HEAD" }).then((r) => {
+    if (r.ok) { $("#bundle").dataset.ready = "1"; applyIdentity(); } else $(".bundle-note").hidden = true;
+  }).catch(() => { $(".bundle-note").hidden = true; });
+
+  // ---------- navigation ----------
+  const bar = $("#topbar"), toTop = $("#to-top"), menu = $("#menu");
+  new IntersectionObserver(([e]) => {
+    bar.classList.toggle("scrolled", !e.isIntersecting); toTop.classList.toggle("shown", !e.isIntersecting);
+  }, { rootMargin: "-70px 0px 0px 0px" }).observe($(".hero h1"));
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  const setMenu = (open) => { bar.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); menu.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); };
+  menu.addEventListener("click", (e) => { e.stopPropagation(); setMenu(!bar.classList.contains("open")); });
+  $("#nav-links").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!bar.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  const links = $$("#nav-links a");
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach((s) => spy.observe(s));
+
+  // ---------- copy buttons and tabs ----------
+  $$(".copy").forEach((b) => b.addEventListener("click", () => {
+    const text = $("#" + b.dataset.copy).textContent.replace(/\s+#.*$/gm, "");
+    navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1400); });
+  }));
+  $$(".tabs").forEach((tabs) => $$("button", tabs).forEach((b) => b.addEventListener("click", () => {
+    $$("button", tabs).forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    $$("[data-panel]", tabs.parentElement).forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tab));
+  })));
+
+  // ---------- the three delays ----------
+  const hot = (d, on) => $$('[data-d="' + d + '"]').forEach((el) => el.classList.toggle("on", on));
+  $$("#delays li, #gap-svg .brk").forEach((el) => {
+    el.addEventListener("pointerenter", () => hot(el.dataset.d, true));
+    el.addEventListener("pointerleave", () => hot(el.dataset.d, false));
+  });
+
+  // ---------- the demo table, filled from the recorded run ----------
+  const demo = window.NAKHODA_DEMO;
+  if (demo && demo.rows) {
+    const t = $("#demo-table");
+    t.innerHTML = "<thead><tr><th>Controller</th><th class='num'>Requests</th><th class='num'>Violations</th><th class='num'>Violation rate</th><th class='num'>Pod-seconds</th></tr></thead><tbody>" +
+      demo.rows.map((r) => "<tr" + (r.ours ? " class='ours'" : "") + "><td>" + esc(r.name) + "</td><td class='num'>" + NK.fmt(r.offered) + "</td><td class='num'>" + NK.fmt(r.violations) +
+        "</td><td class='num'>" + r.rate.toFixed(2) + "%</td><td class='num'>" + NK.fmt(r.pod_seconds) + "</td></tr>").join("") + "</tbody>";
+    $("#demo-caption").textContent = demo.caption || "";
+    $("#demo-table-wrap").hidden = false;
+  }
+
+  // ---------- entrance ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".section .kicker, .section h2, .section .sub, .crew .card, .stat, .findings article, .frontier, .tick, .lab, .arch, .gapfig, .runbox").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+})();
