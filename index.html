@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 <aside class="blind" id="blind" aria-labelledby="blind-title" hidden>
   <div class="blind-card">
     <p class="blind-title" id="blind-title">This paper is under double-blind review</p>
-    <p>We cover the author names, the affiliations and the links that identify us. If you review the paper, please keep them covered. The page works the same in both modes, and you can change the setting at any time with the eye button in the top bar.</p>
+    <p>We cover the author names, the affiliations and the links that identify us. If you review the paper, please keep them covered. The eye button in the top bar changes this setting at any time.</p>
     <div class="blind-actions">
       <button class="btn primary" type="button" data-identity="covered">Keep them covered</button>
       <button class="btn" type="button" data-identity="shown">Show the authors</button>
@@ -40,7 +40,7 @@
       <svg class="helm" viewBox="0 0 32 32" aria-hidden="true"><use href="#helm"/></svg><span>Nakhoda</span>
     </a>
     <nav class="links" id="nav-links" aria-label="Sections">
-      <a href="#teaser">Teaser</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#lab">Storm Lab</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#code">Code</a>
+      <a href="#teaser">Teaser</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#lab">Storm Lab</a><a href="#results">Results</a><a href="#demo">Run locally</a><a href="#code">Code</a>
     </nav>
     <div class="actions">
       <button id="identity" class="icon" type="button" aria-pressed="false">
@@ -77,38 +77,47 @@
       <path d="M-20 520C220 440 350 570 580 500S920 360 1150 430s240 60 320 30"/>
       <path d="M-20 570C240 500 360 620 590 550S930 420 1160 480s230 50 310 30"/>
       <path d="M-20 370C160 280 320 420 550 350S890 200 1120 280s270 60 350 20"/>
-      <path d="M940 130c60-40 150-30 190 20s10 120-60 140-150-10-170-60 0-70 40-100z"/>
-      <path d="M980 160c40-25 95-20 120 14s8 76-38 90-96-6-110-40 2-44 28-64z"/>
     </g>
   </svg>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Under review, 2027</p>
+      <p class="eyebrow">Under review</p>
       <h1><span class="name">Nakhoda</span><span class="title">Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</span></h1>
       <p class="byline"><span class="idc" data-id="authors" data-w="34"></span></p>
       <p class="affil"><span class="idc" data-id="affiliations" data-w="26"></span></p>
-      <p class="lead">Cloud services add replicas when load rises. The default Kubernetes autoscaler notices a burst after utilization has risen, and new pods then need time to start. Nakhoda adds replicas on the request rate, the earliest signal of a burst, and removes them on utilization, the signal that measures the work on the pods.</p>
+      <p class="lead">Cloud services add replicas when load rises. The default Kubernetes autoscaler reacts to utilization, and utilization rises after a burst has begun. Nakhoda adds replicas on the request rate and removes them on utilization.</p>
       <div class="cta">
-        <a class="btn primary" href="#teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Teaser</a>
+        <button class="btn primary" id="paper-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</button>
+        <a class="btn" href="#teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Teaser</a>
         <a class="btn" href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-6 6-6s3 9 6 9 3-12 6-12"/></svg>Storm Lab</a>
-        <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Local demo</a>
+        <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Run locally</a>
         <a class="btn" href="#code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</a>
       </div>
-      <p class="etym"><i>Nakhoda</i> (ناخدا) is Persian for a ship's captain.</p>
+      <p class="etym">Nakhoda (ناخدا) is Persian for a ship's captain.</p>
     </div>
 
     <figure class="logbook" id="logbook">
-      <div class="logbook-head">
-        <span class="logbook-title">Measured on our cluster</span>
-        <span class="logbook-clock"><output id="lb-time">0</output> s of 930</span>
+      <p class="fig-claim">HPA holds its peak, FastHPA reacts late, and Nakhoda follows the bursts.</p>
+      <ul class="key" aria-label="Legend">
+        <li><i class="k-sea"></i>request rate</li>
+        <li><i class="k-line"></i>replicas</li>
+        <li><i class="k-band"></i>timed burst</li>
+        <li><i class="k-vio"></i>SLO violations</li>
+      </ul>
+      <div class="lb-body">
+        <div class="lb-lanes" id="lb-lanes"></div>
+        <div class="lb-bars" id="lb-bars"></div>
       </div>
-      <div class="lb-lanes" id="lb-lanes"></div>
       <div class="lb-controls">
-        <button class="round" id="lb-play" type="button" aria-label="Pause the replay"></button>
+        <button class="play" id="lb-play" type="button" aria-label="Pause the replay">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
         <input id="lb-scrub" type="range" min="0" max="930" step="1" value="0" aria-label="Time in the run, in seconds">
+        <span class="lb-clock"><output id="lb-time">0</output> s</span>
         <button class="chip" id="lb-speed" type="button" aria-label="Replay speed">30×</button>
       </div>
-      <figcaption>One run per controller on our Kubernetes cluster, shown side by side. Web application, Huawei trace with three timed bursts, target utilization of 50%. The filled area is the incoming request rate, the line is the number of replicas, and the marks below count requests that fail or miss the 250 ms SLO. The numbers next to each chart cover the part of the run that has played.</figcaption>
+      <figcaption>Three runs that we measured on our Kubernetes cluster, one per controller, on a production trace with three timed bursts. The bars grow with the replay. Cost is the area under the replica curve, in pod-seconds.</figcaption>
     </figure>
   </div>
 </header>
@@ -118,8 +127,7 @@
 <!-- ================================ TEASER ================================ -->
 <section class="section" id="teaser">
   <div class="wrap narrow">
-    <p class="kicker">In 90 seconds</p>
-    <h2>The teaser</h2>
+    <h2>The teaser explains the paper in 90 seconds</h2>
     <div class="video-frame">
       <video controls preload="metadata" poster="assets/video/poster.jpg" playsinline>
         <source src="assets/video/nakhoda-teaser.mp4" type="video/mp4">
@@ -136,15 +144,13 @@
   <div class="wrap">
     <div class="split">
       <div class="prose">
-        <p class="kicker">The problem</p>
         <h2>A burst arrives before the replicas do</h2>
-        <p>The Horizontal Pod Autoscaler (HPA) of Kubernetes reads the average utilization of the pods every 15 s and changes the replica count until utilization returns to a target. This works well when load changes slowly. During a burst, three delays add up.</p>
+        <p>The Kubernetes autoscaler, HPA, changes the replica count until the utilization of the pods returns to a target. During a burst, three delays add up. Requests that arrive in this reaction gap wait, time out or miss their service-level objective (SLO).</p>
         <ol class="delays" id="delays">
-          <li data-d="0"><b>The next decision.</b> HPA sees a rise at its next control period, up to 15 s later.</li>
-          <li data-d="1"><b>The metrics.</b> Utilization reports the added work about one control period after the requests arrive.</li>
-          <li data-d="2"><b>The startup.</b> New pods are scheduled, pull their image, start and pass their readiness checks. On our testbed, a scale-up needs a median of 60 to 90 s until its pods are Ready.</li>
+          <li data-d="0"><b>The next decision.</b> HPA acts at its next control period.</li>
+          <li data-d="1"><b>The metrics.</b> Utilization shows the added work one control period after the requests arrive.</li>
+          <li data-d="2"><b>The startup.</b> New pods need about a minute until they are Ready.</li>
         </ol>
-        <p>We call the sum the <em>reaction gap</em>. Requests that arrive in this gap wait in queues, time out or miss their service-level objective (SLO). A controller that reads a faster signal can shorten the first two delays. The startup delay remains, so the replicas for a burst have to be requested as early as possible.</p>
       </div>
       <figure class="gapfig">
         <svg id="gap-svg" viewBox="0 0 520 330" role="img" aria-label="The reaction gap. The request rate rises first, utilization follows one control period later, and new replicas are Ready after the startup delay.">
@@ -154,43 +160,34 @@
           <line class="axis" x1="44" y1="286" x2="504" y2="286"/><line class="axis" x1="44" y1="286" x2="44" y2="22"/>
           <path class="arrowhead" d="M504 286l-8-4v8z"/><path class="arrowhead" d="M44 22l-4 8h8z"/>
           <text class="axl" x="500" y="304" text-anchor="end">time</text>
-          <!-- unmet demand -->
           <path class="unmet" d="M150 228V86H384V228H150z" fill="url(#hatch)"/>
-          <!-- request rate -->
           <path class="l-req" d="M44 228H150V86H470"/>
-          <!-- utilization signal -->
           <path class="l-util" d="M44 236H206C226 236 232 96 254 96H470"/>
-          <!-- capacity -->
           <path class="l-cap" d="M44 214H384V72H470"/>
           <text class="lbl req" x="56" y="78">request rate</text>
           <text class="lbl util" x="262" y="118">utilization</text>
-          <text class="lbl cap" x="392" y="62">Ready capacity</text>
+          <text class="lbl cap" x="392" y="62">Ready replicas</text>
           <text class="lbl unmet-t" x="268" y="176" text-anchor="middle">requests wait or fail</text>
-          <!-- delay brackets -->
           <g class="brk" data-d="0"><path d="M150 296v8h54v-8"/><text x="177" y="322" text-anchor="middle">decision</text></g>
           <g class="brk" data-d="1"><path d="M208 296v8h54v-8"/><text x="235" y="322" text-anchor="middle">metrics</text></g>
           <g class="brk" data-d="2"><path d="M266 296v8h118v-8"/><text x="325" y="322" text-anchor="middle">startup</text></g>
           <line class="tickline" x1="150" y1="286" x2="150" y2="36"/><text class="axl" x="150" y="30" text-anchor="middle">burst starts</text>
         </svg>
-        <figcaption>The three delays of the reaction gap. Hover over a delay in the list to find it in the sketch.</figcaption>
+        <figcaption>The reaction gap is the sum of three delays. Point at a delay in the list to find it in the sketch.</figcaption>
       </figure>
     </div>
 
     <div class="dilemma">
       <div class="prose">
-        <h3>Spare replicas hide the gap, at a price</h3>
-        <p>Before HPA removes a replica, it applies the highest recommendation of the last five minutes. The replicas added for one burst therefore often stay until the next one, and the operator pays for them in the meantime. A shorter window saves this cost, and the next burst then finds too few replicas. On our testbed, a 30 s window makes an image classification service about 40% cheaper under traffic with bursts, and it doubles the share of slow or failed requests.</p>
-        <p>Predictive and request-based autoscalers act earlier. However, they use one signal to add and to remove replicas. When that signal is wrong, they keep replicas the service does not need, or they remove replicas it still needs.</p>
+        <p>Operators hide the gap by keeping spare replicas for minutes after a burst, and they pay for idle pods. Other autoscalers act earlier. However, they add and remove replicas on one signal. An error in this signal keeps idle replicas, or it removes replicas that the service still needs.</p>
       </div>
       <div class="table-wrap">
         <table class="signals">
-          <caption>Signals that each design uses to scale up and to scale down.</caption>
           <thead><tr><th>Design</th><th>Adds replicas on</th><th>Removes replicas on</th></tr></thead>
           <tbody>
             <tr><td>HPA, FastHPA</td><td>utilization</td><td>utilization</td></tr>
             <tr><td>KEDA, Knative</td><td>request rate</td><td>request rate</td></tr>
             <tr><td>AHPA, OptScaler, BACC</td><td>forecast</td><td>forecast</td></tr>
-            <tr><td>PredictiveHPA</td><td>max(forecast, utilization)</td><td>utilization</td></tr>
             <tr class="ours"><td>Nakhoda</td><td>request growth, utilization</td><td>utilization</td></tr>
           </tbody>
         </table>
@@ -202,31 +199,25 @@
 <!-- ================================ DESIGN ================================ -->
 <section class="section" id="design">
   <div class="wrap">
-    <p class="kicker">The design</p>
-    <h2>Two signals, one controller</h2>
-    <p class="sub">A burst first appears in the request rate at the gateway. About one control period later, its effect appears in pod utilization. We use the earlier signal to add replicas and the later one to remove them, and we bound both.</p>
+    <h2>Nakhoda adds replicas on requests and removes them on utilization</h2>
+    <p class="sub">The request rate shows a burst first, and utilization measures the work on the pods. We give the two decisions to the two signals and bound both.</p>
 
     <figure class="arch">
       <svg viewBox="0 0 1080 372" role="img" aria-label="Architecture of Nakhoda. The Lookout turns request growth into replicas through a capacity model, the Anchor recommends replicas from utilization, the decision engine fuses both, and the policy stage writes the replica count to the Deployment.">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
-        <!-- inputs -->
         <rect class="node in" x="16" y="62" width="148" height="56" rx="8"/><text class="nt" x="90" y="86" text-anchor="middle">Ingress</text><text class="ns" x="90" y="104" text-anchor="middle">request rate</text>
         <rect class="node in" x="16" y="262" width="148" height="56" rx="8"/><text class="nt" x="90" y="286" text-anchor="middle">Metrics API</text><text class="ns" x="90" y="304" text-anchor="middle">pod utilization</text>
-        <!-- Lookout -->
         <rect class="group lookout" x="206" y="20" width="470" height="176" rx="12"/><text class="gt lookout" x="224" y="46">Lookout</text>
         <rect class="node" x="224" y="62" width="132" height="56" rx="8"/><text class="nt" x="290" y="86" text-anchor="middle">Workload observer</text><text class="ns" x="290" y="104" text-anchor="middle">rate per period</text>
-        <rect class="node spot" x="224" y="130" width="132" height="50" rx="8"/><text class="nt" x="290" y="152" text-anchor="middle">Spotter</text><text class="ns" x="290" y="168" text-anchor="middle">onset test, 10 s</text>
-        <rect class="node opt" x="380" y="130" width="132" height="50" rx="8"/><text class="nt" x="446" y="152" text-anchor="middle">Forecast</text><text class="ns" x="446" y="168" text-anchor="middle">optional, conformal</text>
+        <rect class="node spot" x="224" y="130" width="132" height="50" rx="8"/><text class="nt" x="290" y="152" text-anchor="middle">Spotter</text><text class="ns" x="290" y="168" text-anchor="middle">onset test</text>
+        <rect class="node opt" x="380" y="130" width="132" height="50" rx="8"/><text class="nt" x="446" y="152" text-anchor="middle">Forecast</text><text class="ns" x="446" y="168" text-anchor="middle">optional</text>
         <rect class="node" x="380" y="62" width="132" height="56" rx="8"/><text class="nt" x="446" y="86" text-anchor="middle">Capacity model</text><text class="ns" x="446" y="104" text-anchor="middle">rate to replicas</text>
         <rect class="node" x="536" y="62" width="124" height="118" rx="8"/><text class="nt" x="598" y="110" text-anchor="middle">Growth</text><text class="ns" x="598" y="128" text-anchor="middle">observed</text><text class="ns" x="598" y="144" text-anchor="middle">plus forecast</text>
-        <!-- Anchor -->
         <rect class="group anchor" x="206" y="232" width="470" height="116" rx="12"/><text class="gt anchor" x="224" y="258">Anchor</text>
-        <rect class="node" x="380" y="266" width="280" height="56" rx="8"/><text class="nt" x="520" y="290" text-anchor="middle">HPA replica calculator</text><text class="ns" x="520" y="308" text-anchor="middle">our port of the Kubernetes rule</text>
-        <!-- Fuse and policy -->
+        <rect class="node" x="380" y="266" width="280" height="56" rx="8"/><text class="nt" x="520" y="290" text-anchor="middle">HPA heuristics</text><text class="ns" x="520" y="308" text-anchor="middle">replicas from utilization</text>
         <rect class="node fuse" x="724" y="150" width="128" height="72" rx="8"/><text class="nt" x="788" y="180" text-anchor="middle">Decision engine</text><text class="ns" x="788" y="198" text-anchor="middle">fuses both paths</text>
-        <rect class="node" x="892" y="150" width="76" height="72" rx="8"/><text class="nt" x="930" y="180" text-anchor="middle">Policy</text><text class="ns" x="930" y="198" text-anchor="middle">window</text>
+        <rect class="node" x="892" y="150" width="76" height="72" rx="8"/><text class="nt" x="930" y="180" text-anchor="middle">Policy</text><text class="ns" x="930" y="198" text-anchor="middle">bounds</text>
         <rect class="node in" x="1000" y="150" width="68" height="72" rx="8"/><text class="nt" x="1034" y="180" text-anchor="middle">Scale</text><text class="ns" x="1034" y="198" text-anchor="middle">replicas</text>
-        <!-- flows -->
         <path class="flow" d="M164 90H222" marker-end="url(#ah)"/>
         <path class="flow" d="M356 90H378" marker-end="url(#ah)"/>
         <path class="flow" d="M290 118V128" marker-end="url(#ah)"/>
@@ -237,36 +228,35 @@
         <path class="flow down" d="M660 294H700V202H722" marker-end="url(#ah)"/>
         <path class="flow" d="M852 186H890" marker-end="url(#ah)"/>
         <path class="flow" d="M968 186H998" marker-end="url(#ah)"/>
-        <text class="fl up" x="706" y="112">may add</text>
-        <text class="fl down" x="706" y="316">may add,</text><text class="fl down" x="706" y="332">alone removes</text>
+        <text class="fl up" x="706" y="112">adds</text>
+        <text class="fl down" x="706" y="316">adds and</text><text class="fl down" x="706" y="332">removes</text>
       </svg>
-      <figcaption>A scaling decision from the service ingress to the Kubernetes Deployment. Nakhoda runs next to Kubernetes and changes neither the applications nor the control plane.</figcaption>
+      <figcaption>A scaling decision from the service ingress to the Kubernetes Deployment. The target is at least the Anchor's recommendation, and a scale-down follows the Anchor. Nakhoda runs next to Kubernetes and leaves the applications and the control plane unchanged.</figcaption>
     </figure>
 
     <div class="crew">
       <article class="card c-lookout">
         <h3>Lookout</h3>
-        <p>The Lookout turns the growth in request rate into replicas. A capacity model, profiled once per service, estimates how many replicas a rate needs. In each control period, the Lookout adds the replicas for the growth since the last period, so a constant error in the model cancels out.</p>
+        <p>The Lookout turns the growth in request rate into replicas. A capacity model of the service, profiled in advance, gives the replicas for a rate. The Lookout adds the growth since the last period, so a constant error in the model cancels out.</p>
       </article>
       <article class="card c-spotter">
         <h3>Spotter</h3>
-        <p>A burst that starts late in a 15 s period barely moves the average of that period. The Spotter compares the request counts of the two most recent 10 s windows with a likelihood-ratio test. On an onset, the Lookout uses the higher recent rate.</p>
+        <p>A burst that starts late in a control period barely moves the average of that period. The Spotter tests the most recent seconds for a sudden rise, and the Lookout then uses the higher rate.</p>
       </article>
       <article class="card c-anchor">
         <h3>Anchor</h3>
-        <p>The Anchor is our port of HPA's utilization loop. It can always ask for more replicas, and it alone removes them. A stabilization window of 30 s is therefore enough, down from five minutes, and a wrong request signal cannot drain the service.</p>
+        <p>The Anchor runs the HPA heuristics on utilization. It can add replicas at any time, and removing replicas is its decision. We therefore release idle replicas an order of magnitude faster than HPA, and a wrong request signal cannot drain the service.</p>
       </article>
       <article class="card c-forecast">
-        <h3>Forecast, if bursts recur</h3>
-        <p>When bursts recur and rise faster than pods start, a forecast of the request rate with conformal upper bounds adds replicas ahead of time. The forecast is optional, it adds and cannot remove, and it runs on a CPU.</p>
+        <h3>Forecast</h3>
+        <p>When bursts recur and rise faster than pods start, an optional forecast with calibrated upper bounds requests replicas ahead of the burst. It runs on a CPU.</p>
       </article>
     </div>
 
-    <!-- One control period -->
     <div class="tick" id="tick">
       <div class="tick-head">
-        <h3>One control period, step by step</h3>
-        <p>Move the sliders and follow the decision of Algorithm 1 in the paper. The capacity model here is a toy with 20 requests/s per replica at the target utilization, and the forecast is off.</p>
+        <h3>Follow one decision of the controller</h3>
+        <p>Move the sliders or pick an example. The capacity model here is a toy with 20 requests/s per replica, and the forecast is off.</p>
       </div>
       <div class="tick-grid">
         <div class="tick-inputs">
@@ -284,42 +274,38 @@
         <ol class="tick-steps" id="tk-steps" aria-live="polite"></ol>
       </div>
     </div>
-
-    <div class="prop">
-      <h3>What the fusion ensures</h3>
-      <ul>
-        <li>The target is at least what the Anchor recommends, in every control period.</li>
-        <li>Whenever the controller removes replicas, it follows the Anchor.</li>
-        <li>Once the request rate stops growing, utilization decides again, for any capacity model. A model that asks for too many replicas cannot keep them.</li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <!-- ================================ LAB ================================ -->
 <section class="section lab-section" id="lab">
   <div class="wrap">
-    <p class="kicker">Storm Lab</p>
-    <h2>Send a burst and watch three autoscalers</h2>
-    <p class="sub">A small simulation in your browser. The three controllers receive the same traffic and follow the rules of the paper with a control period of 15 s. HPA holds replicas for 300 s, FastHPA and Nakhoda for 30 s. It is a model for building intuition. The measurements are in the next section.</p>
+    <h2>Send a burst and compare three autoscalers</h2>
+    <p class="sub">This model runs in your browser and follows the rules of the three controllers on shared traffic. HPA keeps replicas for minutes after a burst. FastHPA and Nakhoda release them an order of magnitude faster. The measurements from our cluster follow in the next section.</p>
     <div class="lab">
       <div class="lab-stage">
+        <ul class="key" aria-label="Legend">
+          <li><i class="k-sea"></i>request rate</li>
+          <li><i class="k-line"></i>requested replicas</li>
+          <li><i class="k-dash"></i>Ready pods</li>
+          <li><i class="k-band"></i>burst</li>
+          <li><i class="k-vio"></i>violations</li>
+          <li><i class="k-tri"></i>added on requests</li>
+          <li><i class="k-sq"></i>added on utilization</li>
+        </ul>
         <canvas id="lab-canvas" width="1600" height="900" role="img" aria-label="Simulated request rate and the replicas of HPA, FastHPA and Nakhoda over time"></canvas>
       </div>
       <div class="lab-panel">
         <div class="lab-buttons">
           <button class="btn primary" id="lab-burst" type="button">Send a burst</button>
-          <button class="btn" id="lab-auto" type="button" aria-pressed="false">Bursts every 270 s</button>
+          <button class="btn" id="lab-auto" type="button" aria-pressed="false">Repeat bursts</button>
           <button class="btn ghost" id="lab-reset" type="button">Reset</button>
         </div>
         <label class="ctl"><span>Pod startup delay, up to <output id="lab-do"></output></span><input id="lab-d" type="range" min="5" max="120" step="5" value="45"></label>
         <label class="ctl"><span>Burst height <output id="lab-ho"></output></span><input id="lab-h" type="range" min="100" max="800" step="50" value="400"></label>
         <label class="ctl"><span>Capacity model error <output id="lab-eo"></output></span><input id="lab-e" type="range" min="50" max="200" step="25" value="100"></label>
-        <table class="score" id="lab-score">
-          <thead><tr><th></th><th>Violations</th><th>Pod-seconds</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <p class="lab-foot">In the model, a Ready pod serves 40 requests/s, the target utilization is 50%, and requests beyond the Ready capacity count as violations. A new pod is Ready after 30 to 100% of the startup delay. Utilization reaches the controllers one control period late, as we measure it on our cluster. Nakhoda runs without its forecast.</p>
+        <div class="lab-bars" id="lab-bars"></div>
+        <p class="lab-foot">In the model, requests beyond the capacity of the Ready pods count as violations, and utilization reaches the controllers one control period late, as we measure it on our cluster. Nakhoda runs without its forecast. Cost is the area under the curve of requested replicas.</p>
       </div>
     </div>
   </div>
@@ -328,60 +314,33 @@
 <!-- ================================ RESULTS ================================ -->
 <section class="section" id="results">
   <div class="wrap">
-    <p class="kicker">The results</p>
-    <h2>Lower cost at the same reliability</h2>
-    <p class="sub">We compare Nakhoda with six autoscalers on a Kubernetes cluster of up to ten nodes. These are HPA, FastHPA, PredictiveHPA, KEDA on the request rate, KEDA on latency and Autopilot. We use five services, Online Boutique with its chain of services, and three production traces, with and without timed bursts.</p>
+    <h2>Nakhoda costs less at the same reliability</h2>
+    <p class="sub">We compare Nakhoda with six autoscalers on a Kubernetes cluster, on five services and three production traces, with and without timed bursts.</p>
 
-    <div class="stats">
-      <div class="stat"><div class="v">under 4%</div><div class="k">of requests violate the SLO in the eight settings of our main table. Each other autoscaler misses this limit in at least one of them.</div></div>
-      <div class="stat"><div class="v">11 to 50%</div><div class="k">fewer pod-seconds than the cheapest baseline that also stays under 5% of violations.</div></div>
-      <div class="stat"><div class="v">30 to 50%</div><div class="k">lower cost than HPA on two traces that the controller has not seen.</div></div>
-      <div class="stat"><div class="v">5 millicores</div><div class="k">of CPU per controller on average, and about 140 MB of memory.</div></div>
-    </div>
+    <figure class="panel" id="limit">
+      <h3>Under a limit of 5% violations, Nakhoda is the cheapest controller for the eight workloads</h3>
+      <ul class="key"><li><i class="k-b" style="--c:var(--m-nakhoda)"></i>Nakhoda</li><li><i class="k-b" style="--c:var(--faint)"></i>cheapest other baseline</li><li><i class="k-b" style="--c:var(--m-keda-rps)"></i>KEDA on request rate, tuned by hand</li><li><i class="k-x"></i>misses the limit at every setting</li></ul>
+      <div class="gbars" id="limit-bars"></div>
+      <figcaption>Cost of the cheapest setting that stays under 5% of SLO violations, in thousand pod-seconds. Lower bars are better. A cross marks a controller that exceeds the limit at every setting we tried.</figcaption>
+    </figure>
 
-    <div class="frontier" id="frontier">
+    <figure class="panel frontier" id="frontier">
       <div class="frontier-head">
-        <h3>Cost and reliability frontiers</h3>
+        <h3>Nakhoda stays on the frontier of cost and reliability</h3>
         <div class="seg" role="group" aria-label="Traffic" id="fr-traffic">
           <button type="button" data-v="bursty" aria-pressed="true">Timed bursts</button><button type="button" data-v="benign" aria-pressed="false">Benign</button>
         </div>
       </div>
       <div class="seg wide" role="group" aria-label="Service" id="fr-app"></div>
       <div class="frontier-body">
-        <div class="chart-box"><svg id="fr-svg" viewBox="0 0 760 440" role="img" aria-label="Cost against SLO violations for every controller and setting"></svg><div class="tip" id="fr-tip" hidden></div></div>
-        <div class="frontier-side">
-          <ul class="legend" id="fr-legend"></ul>
-          <div class="limit-box" id="fr-limit"></div>
-        </div>
+        <div class="chart-box"><svg id="fr-svg" viewBox="0 0 760 460" role="img" aria-label="Cost against SLO violations for every controller and setting"></svg><div class="tip" id="fr-tip" hidden></div></div>
+        <ul class="legend" id="fr-legend"></ul>
       </div>
-      <p class="caption">Every point is one controller at one setting, as the mean over up to five runs, and the bars give the range across runs. The utilization targets are 40, 50, 60 and 70%. KEDA sweeps its request rate or latency target instead. Both axes are reversed as in the paper, so the upper right is cheap and reliable. Points with more violations than the axis shows sit on its lower edge. Huawei trace, SLO of 250 ms.</p>
-    </div>
+      <figcaption>A point is one controller at one setting, and a line joins the settings of a controller. Cheap and reliable settings lie in the upper right. Point at a controller in the legend to set it apart.</figcaption>
+    </figure>
 
-    <div class="findings">
-      <article>
-        <h3>A wrong capacity model</h3>
-        <div class="bars2" role="img" aria-label="Violations on the web application when the capacity model asks for half of the needed replicas. Without utilization feedback 34 percent, Nakhoda about 4 percent.">
-          <div class="b"><span class="bl">Without utilization feedback</span><span class="bt"><i style="--w:100%" class="neg"></i></span><span class="bv">34%</span></div>
-          <div class="b"><span class="bl">Nakhoda</span><span class="bt"><i style="--w:11.800%" class="pos"></i></span><span class="bv">about 4%</span></div>
-        </div>
-        <p>We let the capacity model ask for half of the needed replicas. A variant that sets replicas from the model alone then fails on about a third of the requests of the web application. In our controller, the Anchor adds the missing replicas.</p>
-      </article>
-      <article>
-        <h3>A lost request rate</h3>
-        <p class="big">3.1%</p>
-        <p>We stop reading the ingress request rate 200 s into a run. At the next control period, the controller follows the Anchor alone and keeps scaling on utilization. The web application stays at 3.1% of violations, the same as with all inputs.</p>
-      </article>
-      <article>
-        <h3>Bursts that recur</h3>
-        <p class="big">3.5% to 2.1%</p>
-        <p>With a burst about every 150 s, the forecast requests replicas before the burst starts. It lowers violations from 3.5% to 2.1% for up to 5% more pod-seconds. HPA has 5.7% of violations here at almost twice our cost.</p>
-      </article>
-      <article>
-        <h3>Half a day, and a chain of services</h3>
-        <p class="big">14% fewer pod-seconds</p>
-        <p>Over about half a day of Huawei traffic with timed bursts, we use 14% fewer pod-seconds than HPA with almost 20% fewer violations. On Online Boutique, one control loop per service keeps violations under 2% without knowing the call graph.</p>
-      </article>
-    </div>
+    <div class="findings" id="findings"></div>
+    <p class="note overhead">A Nakhoda controller uses about 5 millicores of CPU and 140 MB of memory.</p>
   </div>
 </section>
 
@@ -390,10 +349,9 @@
   <div class="wrap">
     <div class="split even">
       <div class="prose">
-        <p class="kicker">The demo</p>
-        <h2>Run it on your laptop</h2>
-        <p>The demo starts a small Kubernetes cluster in Docker and runs Nakhoda, HPA and FastHPA side by side. The three controllers scale three copies of a thumbnail service, and a load generator sends the same requests to all of them at the same times. A dashboard shows the request rate, the replicas, the violations and the pod-seconds while the run goes on.</p>
-        <p>The recording below comes from this demo on a laptop. It plays in the browser and needs no installation.</p>
+        <h2>Run it locally on your PC or laptop</h2>
+        <p>The demo starts a small Kubernetes cluster in Docker and runs Nakhoda, HPA and FastHPA side by side on copies of a thumbnail service. A load generator sends the three copies identical requests, and a dashboard shows the request rate, the replicas, the violations and the cost during the run.</p>
+        <p>A recorded run from a laptop plays in the browser without installation.</p>
         <div class="cta">
           <a class="btn primary" href="replay/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Open the recorded run</a>
           <a class="btn idlink" data-id="repo-demo" href="#code">Demo repository</a>
@@ -401,7 +359,7 @@
       </div>
       <div class="runbox">
         <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="replay">Replay, no Docker</button>
+          <button role="tab" aria-selected="true" data-tab="replay">Replay</button>
           <button role="tab" aria-selected="false" data-tab="live">Live cluster</button>
         </div>
         <div class="code" data-panel="replay">
@@ -415,25 +373,29 @@
 ./demo.sh down        # removes the demo cluster again</code></pre>
           <button class="copy" data-copy="cmd-live" type="button">Copy</button>
         </div>
-        <p class="note" id="demo-note">The replay needs Python 3. The live cluster needs Docker as well. On Windows, use <code>demo.ps1</code> with the same arguments.</p>
+        <dl class="reqs" id="demo-reqs">
+          <div><dt>Replay</dt><dd>Python 3 and a browser.</dd></div>
+          <div><dt>Live cluster</dt><dd>Docker and Python 3.</dd></div>
+        </dl>
+        <p class="note">On Windows, <code>demo.ps1</code> takes the same arguments.</p>
       </div>
     </div>
-    <div class="table-wrap" id="demo-table-wrap" hidden>
-      <table class="demo-table" id="demo-table"></table>
-      <p class="caption" id="demo-caption"></p>
-    </div>
+    <figure class="panel" id="demo-fig" hidden>
+      <h3 id="demo-claim"></h3>
+      <div class="gbars two" id="demo-bars"></div>
+      <figcaption id="demo-caption"></figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ================================ CODE ================================ -->
 <section class="section" id="code">
   <div class="wrap narrow">
-    <p class="kicker">The code</p>
-    <h2>Four repositories</h2>
-    <p class="cover-note">The repository links show commit authors, so they are covered while identities are covered. <span class="bundle-note">The anonymized source bundle has the same files without the history.</span></p>
+    <h2>The code is in four repositories</h2>
+    <p class="cover-note">The repository links show commit authors, so they stay covered together with the names. <span class="bundle-note">The anonymized source bundle has the files without their history.</span></p>
     <ul class="repos">
-      <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its port of the HPA replica calculator, the capacity model and the tests</span></li>
-      <li><a class="idlink" data-id="repo-baselines" href="#code">baselines</a><span>FastHPA, PredictiveHPA, KEDA and Autopilot as we run them in the paper</span></li>
+      <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its HPA heuristics, the capacity model and the tests</span></li>
+      <li><a class="idlink" data-id="repo-baselines" href="#code">baselines</a><span>the six autoscalers of our comparison</span></li>
       <li><a class="idlink" data-id="repo-experiments" href="#code">experiments</a><span>the services, the traces and the steps that reproduce our measurements</span></li>
       <li><a class="idlink" data-id="repo-demo" href="#code">demo</a><span>the local demo with its dashboard and the recorded run</span></li>
     </ul>
@@ -444,11 +406,17 @@
 <!-- ================================ CITE ================================ -->
 <section class="section" id="cite">
   <div class="wrap narrow">
-    <p class="kicker">Citation</p>
-    <h2>Cite Nakhoda</h2>
+    <h2>Cite the paper</h2>
     <div class="code">
       <pre id="bibtex"><code></code></pre>
       <button class="copy" data-copy="bibtex" type="button">Copy</button>
+    </div>
+    <div id="related" hidden>
+      <h3>Our related papers</h3>
+      <div class="code">
+        <pre id="related-bib"><code></code></pre>
+        <button class="copy" data-copy="related-bib" type="button">Copy</button>
+      </div>
     </div>
   </div>
 </section>
@@ -459,22 +427,25 @@
   <svg class="waves" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-16 120-16 180 0s120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0"/></svg>
   <div class="wrap foot">
     <p><span class="idc" data-id="footer" data-w="30"></span></p>
-    <p class="small">This page loads no fonts, scripts or trackers from third parties. Site code under the MIT License.</p>
+    <p class="small">The fonts and scripts come from this site, and the page runs without trackers. Site code under the MIT License.</p>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <button id="to-top" class="to-top" type="button" aria-label="Back to top" title="Back to top">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/data/identity.js?v=1"></script>
-<script src="assets/data/fig1_runs.js?v=1"></script>
-<script src="assets/data/frontier.js?v=1"></script>
-<script src="assets/data/demo.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/logbook.js?v=1"></script>
-<script src="assets/js/tick.js?v=1"></script>
-<script src="assets/js/lab.js?v=1"></script>
-<script src="assets/js/frontier.js?v=1"></script>
+<script src="assets/data/identity.js?v=2"></script>
+<script src="assets/data/fig1_runs.js?v=2"></script>
+<script src="assets/data/frontier.js?v=2"></script>
+<script src="assets/data/demo.js?v=2"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/logbook.js?v=2"></script>
+<script src="assets/js/tick.js?v=2"></script>
+<script src="assets/js/lab.js?v=2"></script>
+<script src="assets/js/frontier.js?v=2"></script>
+<script src="assets/js/charts.js?v=2"></script>
 </body>
 </html>

@@ -18,14 +18,14 @@
     const req = Math.max(r, Math.min(r + dObs, c1));
     const ratio = u / TARGET, hpa = Math.abs(ratio - 1) <= 0.1 ? r : Math.max(R_MIN, Math.ceil(r * ratio));
     let target, why;
-    if (lost) { target = hpa; why = "The request rate is missing, so the Anchor decides alone."; }
+    if (lost) { target = hpa; why = "The request rate is missing, so the Anchor decides."; }
     else if (req > r) { target = Math.max(hpa, req); why = target === req && req > hpa ? "Requests grow. The Lookout asks for more than the Anchor, so its count is the target." : "Requests grow, and the Anchor asks for at least as many replicas."; }
-    else { target = hpa; why = hpa < r ? "No growth in requests. The Anchor decides, and it removes replicas after the 30 s window." : hpa > r ? "No growth in requests. The Anchor decides, and it adds replicas on utilization." : "No growth in requests, and utilization is at the target. The count stays."; }
+    else { target = hpa; why = hpa < r ? "The request rate does not grow. The Anchor decides, and it removes replicas after a short hold." : hpa > r ? "The request rate does not grow. The Anchor decides, and it adds replicas on utilization." : "The request rate does not grow, and utilization is at the target. The count stays."; }
     const row = (c, ph, ex, val, cls) => '<li style="--c:var(' + c + ')"' + (cls ? ' class="' + cls + '"' : "") + '><span class="ph">' + ph + '</span><span class="ex">' + ex + '</span><span class="val">' + val + "</span></li>";
     el.steps.innerHTML =
       row("--p-observe", "Observe", lost ? "The ingress rate is <b>missing</b>. Utilization is <b>" + u + "%</b>." : "The rate went from <b>" + w0 + "</b> to <b>" + w1 + " req/s</b>. Utilization is <b>" + u + "%</b>.", "") +
-      row("--p-lookout", "Lookout", lost ? "Without a request rate, the Lookout stays silent." : "The model gives <b>" + c0 + "</b> replicas for the previous rate and <b>" + c1 + "</b> for the last one. Growth adds <b>" + dObs + "</b>, capped at " + c1 + ".", lost ? "" : req) +
-      row("--p-anchor", "Anchor", "HPA's rule on <b>" + r + "</b> replicas at " + u + "% against a target of " + TARGET + "%.", hpa) +
+      row("--p-lookout", "Lookout", lost ? "The Lookout waits for the request rate to return." : "The model gives <b>" + c0 + "</b> replicas for the previous rate and <b>" + c1 + "</b> for the last one. Growth adds <b>" + dObs + "</b>, capped at " + c1 + ".", lost ? "" : req) +
+      row("--p-anchor", "Anchor", "The HPA heuristics on <b>" + r + "</b> replicas at " + u + "% with a target of " + TARGET + "%.", hpa) +
       row("--p-fuse", "Fuse", why, target, "result");
   }
   const presets = {
