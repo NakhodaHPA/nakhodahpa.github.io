@@ -433,3 +433,4 @@ body { font-size: 18px; line-height: 1.55; }
 .gbars.two { height: 230px; display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 28px; overflow: visible; }
 .gbars.two .vb-bar { max-width: 44px; } .gbars.two .vb-val { font-size: .86rem; } .gbars.two .vb-labels span { font-size: .86rem; }
 .hero .cta .btn { padding: 9px 13px; }
+.vb-labels span { white-space: normal; overflow: visible; line-height: 1.1; font-size: .7rem; }
