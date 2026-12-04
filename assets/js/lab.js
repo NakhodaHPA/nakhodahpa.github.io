@@ -15,7 +15,7 @@
   const TOL = 0.1;               // HPA tolerance
   const R_MIN = 4, R_MAX = 60;
   const BURST_LEN = 50, AUTO_GAP = 270, VIEW = 720, SPEED = 20;
-  const CHI2 = 6.63;             // chi-square quantile at level 0.01, one degree of freedom
+  const CHI2 = 5.41;             // one-sided threshold at level 0.01, as in the controller
   const DEFS = [
     { id: "HPA", name: "HPA", v: "--m-hpa", window: 300, lookout: false, note: "300 s window" },
     { id: "Fast30HPA", name: "FastHPA", v: "--m-fasthpa", window: 30, lookout: false, note: "30 s window" },
@@ -102,7 +102,7 @@
     const css = NK.css, small = W < 560;
     const line = css("--line-soft"), faint = css("--faint"), muted = css("--muted"), text = css("--text"), sea = css("--sea"), seaDeep = css("--sea-deep"), vio = css("--violation");
     const mono = (px) => "500 " + px + "px " + css("--mono"), sans = (px, wgt) => (wgt || 500) + " " + px + "px " + css("--sans");
-    const padL = small ? 30 : 44, padR = 10, padT = 8, padB = 22;
+    const padL = small ? 30 : 44, padR = 10, padT = 8, padB = 8;
     const pw = W - padL - padR, seaH = (H - padT - padB) * 0.26, laneH = (H - padT - padB - seaH) / 3;
     const t1 = S.t, t0 = t1 - VIEW, x = (t) => padL + ((t - t0) / VIEW) * pw;
     g.clearRect(0, 0, W, H);
@@ -134,17 +134,15 @@
       g.fillStyle = vio;
       for (let t = Math.max(t0, 0); t < t1; t += 2) { const v = Math.max(c.viol[t], c.viol[t + 1] || 0); if (v > 0.5) g.fillRect(x(t), base + 3, Math.max(1.5, (pw / VIEW) * 2), Math.min(11, 2 + Math.sqrt(v) * .55)); }
       g.font = sans(small ? 12 : 14, 600); g.textAlign = "left"; g.textBaseline = "top"; g.lineWidth = 4; g.strokeStyle = css("--surface"); g.strokeText(c.d.name, padL + 6, top + 5); g.fillStyle = col; g.fillText(c.d.name, padL + 6, top + 5);
-      if (!small) { const wName = g.measureText(c.d.name).width; g.fillStyle = faint; g.font = mono(10.5); g.fillText(c.d.note, padL + 12 + wName, top + 8); }
     });
-    // legend and time axis
-    g.font = sans(small ? 10 : 11.5); g.textBaseline = "alphabetic"; g.textAlign = "right"; g.fillStyle = faint;
-    g.fillText(small ? "solid: replicas, dashed: Ready" : "solid: requested replicas    dashed: Ready pods    triangle: added on requests    square: added on utilization", W - padR, H - 5);
-    g.textAlign = "left"; g.fillStyle = vio; g.fillRect(padL, H - 13, 3, 9); g.fillStyle = faint; g.fillText("violations", padL + 8, H - 5);
   }
 
+  const barsEl = document.getElementById("lab-bars"), vioEl = document.createElement("div"), costEl = document.createElement("div");
+  barsEl.append(vioEl, costEl);
   function score() {
-    const body = document.querySelector("#lab-score tbody");
-    body.innerHTML = S.c.map((c) => "<tr style='--c:var(" + c.d.v + ")'><td><i></i>" + c.d.name + "</td><td class='num'>" + (c.reqSum ? (100 * c.violSum / c.reqSum).toFixed(2) : "0.00") + "%</td><td class='num'>" + NK.fmt(c.podSec) + "</td></tr>").join("");
+    const item = (c, value, text) => ({ label: c.d.name, color: "var(" + c.d.v + ")", value, text });
+    NK.vbars(vioEl, { title: "Violations", hatched: true, items: S.c.map((c) => { const r = c.reqSum ? (100 * c.violSum) / c.reqSum : 0; return item(c, r, r.toFixed(1) + "%"); }) });
+    NK.vbars(costEl, { title: "Cost (thousand pod-s)", items: S.c.map((c) => item(c, c.podSec, (c.podSec / 1000).toFixed(1))) });
   }
   function frame(ts) {
     if (visible) {
