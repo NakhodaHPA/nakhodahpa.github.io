@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/tokens.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 </head>
 <body>
 
@@ -319,9 +319,9 @@
 
     <figure class="panel" id="limit">
       <h3>Under a limit of 5% violations, Nakhoda is the cheapest controller for the eight workloads</h3>
-      <ul class="key"><li><i class="k-b" style="--c:var(--m-nakhoda)"></i>Nakhoda</li><li><i class="k-b" style="--c:var(--faint)"></i>cheapest other baseline</li><li><i class="k-b" style="--c:var(--m-keda-rps)"></i>KEDA on request rate, tuned by hand</li><li><i class="k-x"></i>misses the limit at every setting</li></ul>
+      <ul class="key"><li><i class="k-b" style="--c:var(--m-nakhoda)"></i>Nakhoda</li><li><i class="k-b" style="--c:var(--faint)"></i>cheapest other baseline</li><li><i class="k-b" style="--c:var(--m-keda-rps)"></i>KEDA on request rate, tuned by hand</li><li><i class="k-x"></i>cannot meet the limit</li></ul>
       <div class="gbars" id="limit-bars"></div>
-      <figcaption>Cost of the cheapest setting that stays under 5% of SLO violations, in thousand pod-seconds. Lower bars are better. A cross marks a controller that exceeds the limit at every setting we tried.</figcaption>
+      <figcaption>Cost of the cheapest setting that stays under 5% of SLO violations, in thousand pod-seconds. Lower bars are better. A cross marks a controller that exceeds the limit at the settings we tried.</figcaption>
     </figure>
 
     <figure class="panel frontier" id="frontier">
@@ -333,7 +333,7 @@
       </div>
       <div class="seg wide" role="group" aria-label="Service" id="fr-app"></div>
       <div class="frontier-body">
-        <div class="chart-box"><svg id="fr-svg" viewBox="0 0 760 460" role="img" aria-label="Cost against SLO violations for every controller and setting"></svg><div class="tip" id="fr-tip" hidden></div></div>
+        <div class="chart-box"><svg id="fr-svg" viewBox="0 0 760 460" role="img" aria-label="Cost against SLO violations for the controllers and their settings"></svg><div class="tip" id="fr-tip" hidden></div></div>
         <ul class="legend" id="fr-legend"></ul>
       </div>
       <figcaption>A point is one controller at one setting, and a line joins the settings of a controller. Cheap and reliable settings lie in the upper right. Point at a controller in the legend to set it apart.</figcaption>
@@ -437,15 +437,15 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/data/identity.js?v=2"></script>
-<script src="assets/data/fig1_runs.js?v=2"></script>
-<script src="assets/data/frontier.js?v=2"></script>
-<script src="assets/data/demo.js?v=2"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/logbook.js?v=2"></script>
-<script src="assets/js/tick.js?v=2"></script>
-<script src="assets/js/lab.js?v=2"></script>
-<script src="assets/js/frontier.js?v=2"></script>
-<script src="assets/js/charts.js?v=2"></script>
+<script src="assets/data/identity.js?v=3"></script>
+<script src="assets/data/fig1_runs.js?v=3"></script>
+<script src="assets/data/frontier.js?v=3"></script>
+<script src="assets/data/demo.js?v=3"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/logbook.js?v=3"></script>
+<script src="assets/js/tick.js?v=3"></script>
+<script src="assets/js/lab.js?v=3"></script>
+<script src="assets/js/frontier.js?v=3"></script>
+<script src="assets/js/charts.js?v=3"></script>
 </body>
 </html>

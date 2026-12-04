@@ -115,7 +115,7 @@
     for (let t = Math.max(t0, 0); t < t1; t++) g.lineTo(x(t), yq(S.rate[t]));
     g.lineTo(x(t1 - 1), padT + seaH); g.closePath(); g.fillStyle = sea; g.fill();
     g.beginPath(); for (let t = Math.max(t0, 0); t < t1; t++) g.lineTo(x(t), yq(S.rate[t])); g.strokeStyle = seaDeep; g.lineWidth = 1.2; g.stroke();
-    g.fillStyle = muted; g.font = sans(small ? 10.5 : 12); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("request rate", padL + 6, padT + 2);
+    
     g.font = mono(10); g.fillStyle = faint; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText("1k", padL - 6, yq(1000)); g.fillText("0", padL - 6, yq(0));
     // lanes
     S.c.forEach((c, i) => {

@@ -22,7 +22,7 @@
       prev = g.traffic;
       const us = g.bars[0][1], others = g.bars.slice(1).map((b) => b[1]).filter(Boolean).sort((a, b) => a.cost - b.cost)[0];
       html += '<div class="gb-group"><div class="gb-save">' + (us && others && others.cost > us.cost ? Math.round(100 * (1 - us.cost / others.cost)) + "% less" : "") + '</div><div class="gb-plot">' +
-        g.bars.map(([c, p]) => '<div class="gb-col" style="--c:' + c + '">' + (p ? '<span class="gb-val">' + p.cost.toFixed(0) + '</span><span class="gb-bar" style="--h:' + ((p.cost / max) * 86).toFixed(1) + '%"></span>' : '<span class="gb-miss" title="misses the limit at every setting"></span>') + "</div>").join("") +
+        g.bars.map(([c, p]) => '<div class="gb-col" style="--c:' + c + '">' + (p ? '<span class="gb-val">' + p.cost.toFixed(0) + '</span><span class="gb-bar" style="--h:' + ((p.cost / max) * 86).toFixed(1) + '%"></span>' : '<span class="gb-miss" title="cannot meet the limit"></span>') + "</div>").join("") +
         '</div><div class="gb-label">' + NAMES[g.app] + "<small>" + g.label + "</small></div></div>";
     });
     host.innerHTML = html;
@@ -34,7 +34,7 @@
     const A = "var(--m-nakhoda)", G = "var(--faint)", R = "var(--violation)", H = "var(--m-hpa)", P = "var(--m-phpa)";
     const list = [
       { h: "A capacity model that is wrong by half does not break scaling", title: "SLO violations", hatched: true,
-        items: [["Model alone", R, 34, "34%"], ["Nakhoda", A, 4, "about 4%"]],
+        items: [["From the model", R, 34, "34%"], ["Nakhoda", A, 4, "about 4%"]],
         p: "The model asks for half of the needed replicas. A variant that follows the model fails on a third of the requests. In Nakhoda, the Anchor adds the missing replicas." },
       { h: "Losing the request rate during a run leaves violations unchanged", title: "SLO violations", hatched: true, max: 34,
         items: [["All inputs", A, 3.1, "3.1%"], ["Rate lost", G, 3.1, "3.1%"]],
