@@ -1,4 +1,4 @@
-// Result charts with vertical bars: cost at the 5% limit, four further findings, and the demo run.
+// Result charts with vertical bars: cost at the 5% limit, three further findings, and the demo run.
 (function () {
   "use strict";
   const F = window.NAKHODA_FRONTIER;
@@ -28,42 +28,29 @@
     host.innerHTML = html;
   }
 
-  // ---------- four further findings (numbers from the evaluation of the paper) ----------
+  // ---------- three further findings (numbers from the evaluation of the paper) ----------
   const findings = document.getElementById("findings");
   if (findings) {
-    const A = "var(--m-nakhoda)", G = "var(--faint)", R = "var(--violation)", H = "var(--m-hpa)", P = "var(--m-phpa)";
+    const A = "var(--m-nakhoda)", R = "var(--violation)", H = "var(--m-hpa)", P = "var(--m-phpa)";
     const list = [
       { h: "A capacity model that is wrong by half does not break scaling", title: "SLO violations", hatched: true,
         items: [["From the model", R, 34, "34%"], ["Nakhoda", A, 4, "about 4%"]],
-        p: "The model asks for half of the needed replicas. A variant that follows the model fails on a third of the requests. In Nakhoda, the Anchor adds the missing replicas." },
-      { h: "Losing the request rate during a run leaves violations unchanged", title: "SLO violations", hatched: true, max: 34,
-        items: [["All inputs", A, 3.1, "3.1%"], ["Rate lost", G, 3.1, "3.1%"]],
-        p: "We stop reading the request rate during a run. The controller follows the Anchor from the next control period on and keeps scaling on utilization." },
+        p: "The model requests half of the needed replicas. A variant that follows the model fails on a third of the requests, and in Nakhoda the Anchor adds the missing replicas." },
       { h: "When bursts recur, the forecast lowers violations further", title: "SLO violations", hatched: true,
         items: [["HPA", H, 5.7, "5.7%"], ["Predictive HPA", P, 4.5, "4.5%"], ["Nakhoda", A, 3.5, "3.5%"], ["with forecast", A, 2.1, "2.1%"]],
-        p: "The forecast requests replicas ahead of a recurring burst for up to 5% more cost. HPA pays almost twice our cost here." },
-      { h: "Over half a day, Nakhoda stays cheaper and more reliable than HPA", title: "Relative to HPA",
+        p: "The forecast requests replicas ahead of a recurring burst for up to 5% more cost." },
+      { h: "Over half a day, Nakhoda stays cheaper and more reliable than HPA", title: "Relative to HPA (%)", min: 70, max: 100, ticks: [70, 80, 90, 100], sep: 2,
         items: [["HPA cost", H, 100, "100"], ["our cost", A, 86, "86"], ["HPA viol.", H, 100, "100"], ["our viol.", A, 80, "about 80"]],
         p: "On a long run with timed bursts, we use 14% fewer pod-seconds than HPA and have almost 20% fewer violations." },
     ];
     list.forEach((f) => {
       const art = document.createElement("article"), chart = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p");
       h.textContent = f.h; p.textContent = f.p; art.append(h, chart, p); findings.appendChild(art);
-      NK.vbars(chart, { title: f.title, hatched: f.hatched, max: f.max, items: f.items.map(([label, color, value, text]) => ({ label, color, value, text })) });
+      NK.vbars(chart, { title: f.title, hatched: f.hatched, max: f.max, min: f.min, ticks: f.ticks, sep: f.sep, items: f.items.map(([label, color, value, text]) => ({ label, color, value, text })) });
     });
   }
 
-  // ---------- the recorded run of the local demo ----------
-  const demo = window.NAKHODA_DEMO, fig = document.getElementById("demo-fig");
-  if (demo && demo.rows && fig) {
-    const colors = { nakhoda: "var(--m-nakhoda)", hpa: "var(--m-hpa)", fasthpa: "var(--m-fasthpa)" };
-    const bars = document.getElementById("demo-bars"), a = document.createElement("div"), b = document.createElement("div"); bars.append(a, b);
-    const items = (f, t) => demo.rows.map((r) => ({ label: r.name, color: colors[r.id] || "var(--faint)", value: f(r), text: t(r) }));
-    NK.vbars(a, { title: "SLO violations", hatched: true, items: items((r) => r.rate, (r) => r.rate.toFixed(2) + "%") });
-    NK.vbars(b, { title: "Cost (thousand pod-s)", items: items((r) => r.pod_seconds, (r) => (r.pod_seconds / 1000).toFixed(1)) });
-    document.getElementById("demo-claim").textContent = demo.claim || "";
-    document.getElementById("demo-caption").textContent = demo.caption || "";
-    fig.hidden = false;
-    if (demo.requirements) document.getElementById("demo-reqs").innerHTML = demo.requirements.map((r) => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("");
-  }
+  // ---------- requirements of the local demo ----------
+  const demo = window.NAKHODA_DEMO, reqs = document.getElementById("demo-reqs");
+  if (demo && demo.requirements && reqs) reqs.innerHTML = demo.requirements.map((r) => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("");
 })();

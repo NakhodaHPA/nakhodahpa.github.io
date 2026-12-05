@@ -32,8 +32,7 @@
     seed = 20261204;
     S = { t: 0, abs: 0, rate: [], bursts: [], nextAuto: 60,
       c: DEFS.map((d) => ({ d, pods: Array.from({ length: 10 }, () => -1e9), spec: [], ready: [], viol: [], util: [], recs: [], podSec: 0, violSum: 0, reqSum: 0, wPrev: null, marks: [] })) };
-    for (let i = 0; i < VIEW; i++) step();       // some history, so the chart is not empty
-    S.c.forEach((c) => { c.podSec = 0; c.violSum = 0; c.reqSum = 0; });
+    for (let i = 0; i < VIEW; i++) step();       // some history, so the chart and the bars start with two bursts
   }
 
   function demand(t) {
@@ -131,7 +130,7 @@
       path(c.ready); g.setLineDash([3, 3]); g.strokeStyle = col; g.globalAlpha = .6; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
       path(c.spec); g.lineWidth = 2.2; g.lineJoin = "round"; g.stroke();
       g.lineTo(x(t1 - 1), base); g.lineTo(x(Math.max(t0, 0)), base); g.closePath(); g.fillStyle = col; g.globalAlpha = .09; g.fill(); g.globalAlpha = 1;
-      // which signal asked for a scale-up
+      // which signal requested a scale-up
       for (const m of c.marks) { if (m.t < t0) continue; const X = x(m.t), Y = yr(c.spec[Math.min(m.t, t1 - 1)]) - 7; g.fillStyle = col; if (m.by === "util") { g.fillRect(X - 3, Y - 3, 6, 6); } else { g.beginPath(); g.moveTo(X, Y - 5); g.lineTo(X + 4.5, Y + 3); g.lineTo(X - 4.5, Y + 3); g.closePath(); g.fill(); } }
       // violations
       g.fillStyle = vio;
@@ -157,11 +156,10 @@
   }
 
   // ---- controls ----
-  const out = () => { $("lab-do").textContent = startup + " s"; $("lab-ho").textContent = "+" + height + " req/s"; $("lab-eo").textContent = err === 1 ? "none" : "asks for " + err + "× the replicas"; };
+  const out = () => { $("lab-do").textContent = startup + " s"; $("lab-ho").textContent = "+" + height + " req/s"; $("lab-eo").textContent = err === 1 ? "none" : "requests " + err + "× the replicas"; };
   $("lab-d").addEventListener("input", (e) => { startup = +e.target.value; out(); });
   $("lab-h").addEventListener("input", (e) => { height = +e.target.value; out(); });
   $("lab-e").addEventListener("input", (e) => { err = +e.target.value / 100; out(); });
-  $("lab-burst").addEventListener("click", () => S.bursts.push({ t: S.t, h: height }));
   const autoBtn = $("lab-auto");
   const setAuto = (a) => { if (a && !auto && S) S.nextAuto = S.t + 15; auto = a; autoBtn.setAttribute("aria-pressed", String(a)); };
   autoBtn.addEventListener("click", () => setAuto(!auto));
