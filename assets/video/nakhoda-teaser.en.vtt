@@ -1,69 +1,69 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:03.902
+00:00:00.500 --> 00:00:03.899
 Cloud services add replicas when the load rises.
 
 2
-00:00:04.014 --> 00:00:09.808
+00:00:04.011 --> 00:00:09.805
 The Kubernetes autoscaler, HPA, reacts to utilization, and utilization rises late in a burst.
 
 3
-00:00:09.920 --> 00:00:15.718
+00:00:09.917 --> 00:00:15.714
 New pods need about a minute to start, so requests slow down or fail.
 
 4
-00:00:15.830 --> 00:00:21.220
+00:00:15.826 --> 00:00:21.217
 To hide this delay, operators keep spare replicas for minutes after a burst.
 
 5
-00:00:21.332 --> 00:00:26.316
+00:00:21.329 --> 00:00:26.312
 These replicas cost money, and a shorter hold brings the delay back.
 
 6
-00:00:26.428 --> 00:00:35.413
+00:00:26.424 --> 00:00:35.410
 Other autoscalers react earlier, but one signal adds or removes their replicas, and a wrong signal removes replicas that are still needed.
 
 7
-00:00:35.525 --> 00:00:39.709
+00:00:35.522 --> 00:00:39.706
 We present Nakhoda, the Persian word for a ship's captain.
 
 8
-00:00:39.821 --> 00:00:45.608
+00:00:39.818 --> 00:00:45.604
 Nakhoda adds replicas when the request rate grows, since requests show a burst first,
 
 9
-00:00:45.720 --> 00:00:51.499
+00:00:45.716 --> 00:00:51.496
 And it removes replicas based on utilization, which is the work on the pods.
 
 10
-00:00:51.611 --> 00:01:02.995
+00:00:51.608 --> 00:01:02.992
 Our Lookout component turns request growth into replicas with a capacity model. A quick test spots a burst early, and an optional forecast prepares for bursts that recur.
 
 11
-00:01:03.107 --> 00:01:10.920
+00:01:03.104 --> 00:01:10.917
 Our Anchor component runs the usual heuristics for scaling on utilization, and decides when replicas should leave.
 
 12
-00:01:11.032 --> 00:01:16.021
+00:01:11.029 --> 00:01:16.018
 So Nakhoda releases idle replicas an order of magnitude faster than HPA.
 
 13
-00:01:16.133 --> 00:01:28.776
+00:01:16.130 --> 00:01:28.772
 Here are three runs from our cluster. HPA holds replicas between bursts. FastHPA, the faster version of HPA, releases them and then reacts late. Nakhoda adds replicas as requests grow.
 
 14
-00:01:28.888 --> 00:01:38.439
+00:01:28.884 --> 00:01:38.436
 Against six autoscalers, five services, and multiple different real-world traces, Nakhoda keeps violations at or below 5%,
 
 15
-00:01:38.551 --> 00:01:44.748
+00:01:38.548 --> 00:01:44.744
 and needs up to 50% fewer resources than the cheapest baseline that meets this limit.
 
 16
-00:01:44.860 --> 00:01:54.773
+00:01:44.856 --> 00:01:54.769
 Please check out our paper, our code, and a demo that we have created so you can run it locally on your laptop or PC.
 
 17
-00:01:54.885 --> 00:01:56.561
+00:01:54.881 --> 00:01:56.557
 Thank you for your attention.
