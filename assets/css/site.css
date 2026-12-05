@@ -446,3 +446,7 @@ body { font-size: 18px; line-height: 1.55; }
 .vb-tick::after { content: ""; position: absolute; left: 26px; top: 50%; width: 5px; border-top: 1.5px solid var(--text); }
 .vb-plot .vb-sep { align-self: stretch; border-left: 1.5px dashed var(--line); flex: none; }
 .vb-labels .vb-sep { flex: none; width: 1.5px; }
+
+/* the anonymized teaser, highlighted in the review notice */
+.blind-video { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--text); }
+.blind-video svg { flex: none; width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
