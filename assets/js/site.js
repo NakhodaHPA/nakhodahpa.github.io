@@ -86,6 +86,9 @@
   }
   function applyIdentity() {
     const shown = root.dataset.identity === "shown";
+    // While identities are covered, the teaser plays with a disguised voice.
+    const vid = $("#teaser video"), want = "assets/video/nakhoda-teaser" + (shown ? "" : "-anon") + ".mp4";
+    if (vid && !vid.currentSrc.endsWith(want)) { const t = vid.currentTime, playing = !vid.paused; vid.querySelector("source").src = want; vid.load(); if (t) vid.currentTime = t; if (playing) vid.play(); }
     const idBtn = $("#identity");
     idBtn.setAttribute("aria-pressed", String(shown));
     const lab = shown ? "Author details are shown. Cover them" : "Author details are covered. Show them";

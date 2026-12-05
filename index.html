@@ -129,9 +129,9 @@
     <h2>The teaser explains the paper in 90 seconds</h2>
     <div class="video-frame">
       <video controls preload="metadata" poster="assets/video/poster.jpg" playsinline>
-        <source src="assets/video/nakhoda-teaser.mp4" type="video/mp4">
+        <source src="assets/video/nakhoda-teaser-anon.mp4" type="video/mp4">
         <track kind="subtitles" src="assets/video/nakhoda-teaser.en.vtt" srclang="en" label="English">
-        Your browser does not play MP4 video. <a href="assets/video/nakhoda-teaser.mp4">Download the teaser</a>.
+        Your browser does not play MP4 video. <a href="assets/video/nakhoda-teaser-anon.mp4">Download the teaser</a>.
       </video>
     </div>
     <p class="note">Subtitles are available from the CC menu of the player.</p>
@@ -213,7 +213,7 @@
         <rect class="node" x="380" y="62" width="132" height="56" rx="8"/><text class="nt" x="446" y="86" text-anchor="middle">Capacity model</text><text class="ns" x="446" y="104" text-anchor="middle">rate to replicas</text>
         <rect class="node" x="536" y="62" width="124" height="118" rx="8"/><text class="nt" x="598" y="110" text-anchor="middle">Growth</text><text class="ns" x="598" y="128" text-anchor="middle">observed</text><text class="ns" x="598" y="144" text-anchor="middle">plus forecast</text>
         <rect class="group anchor" x="206" y="232" width="470" height="116" rx="12"/><text class="gt anchor" x="224" y="258">Anchor</text>
-        <rect class="node" x="380" y="266" width="280" height="56" rx="8"/><text class="nt" x="520" y="290" text-anchor="middle">HPA heuristics</text><text class="ns" x="520" y="308" text-anchor="middle">replicas from utilization</text>
+        <rect class="node" x="380" y="266" width="280" height="56" rx="8"/><text class="nt" x="520" y="290" text-anchor="middle">scaling heuristics</text><text class="ns" x="520" y="308" text-anchor="middle">replicas from utilization</text>
         <rect class="node fuse" x="724" y="150" width="128" height="72" rx="8"/><text class="nt" x="788" y="180" text-anchor="middle">Decision engine</text><text class="ns" x="788" y="198" text-anchor="middle">fuses both paths</text>
         <rect class="node" x="892" y="150" width="76" height="72" rx="8"/><text class="nt" x="930" y="180" text-anchor="middle">Policy</text><text class="ns" x="930" y="198" text-anchor="middle">bounds</text>
         <rect class="node in" x="1000" y="150" width="68" height="72" rx="8"/><text class="nt" x="1034" y="180" text-anchor="middle">Scale</text><text class="ns" x="1034" y="198" text-anchor="middle">replicas</text>
@@ -244,7 +244,7 @@
       </article>
       <article class="card c-anchor">
         <h3>Anchor</h3>
-        <p>The Anchor runs the HPA heuristics on utilization and decides when replicas leave. We therefore release idle replicas an order of magnitude faster than HPA.</p>
+        <p>The Anchor runs the usual scaling heuristics on utilization and decides when replicas leave. We therefore release idle replicas an order of magnitude faster than HPA.</p>
       </article>
       <article class="card c-forecast">
         <h3>Forecast</h3>
@@ -356,7 +356,7 @@
     <h2>The code is in four repositories</h2>
     <p class="cover-note">The repository links show commit authors, so they stay covered with the names. <span class="bundle-note">The anonymized source bundle has the files without their history.</span></p>
     <ul class="repos">
-      <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its HPA heuristics, the capacity model and the tests</span></li>
+      <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its scaling heuristics, the capacity model and the tests</span></li>
       <li><a class="idlink" data-id="repo-baselines" href="#code">baselines</a><span>the six autoscalers of our comparison</span></li>
       <li><a class="idlink" data-id="repo-experiments" href="#code">experiments</a><span>the services, the traces and the steps that reproduce our measurements</span></li>
       <li><a class="idlink" data-id="repo-demo" href="#code">demo</a><span>the local demo with its dashboard and the recorded run</span></li>
