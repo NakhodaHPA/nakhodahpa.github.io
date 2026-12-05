@@ -9,7 +9,7 @@ a burst, and removes them on utilization, the signal that measures the work on t
 ## What the page contains
 
 The hero replays three runs that we measured on our cluster, one per controller. The frontier chart shows
-the result table of the paper for five services. The demo section links to a recorded run of the
+the result table of the paper for five services. The demo section explains how to run the
 local demo.
 
 ## Double-blind review
@@ -38,7 +38,6 @@ assets/js/frontier.js     cost and reliability frontiers
 assets/data/              measured data as scripts, written by design/build_site_data.py
 assets/fonts/             CMU Sans Serif and IBM Plex Mono (SIL Open Font License)
 assets/video/             teaser with the authors' voice and with a disguised voice, subtitles, poster
-replay/                   recorded run of the local demo, exported from the demo repository
 ```
 
 Preview it with `python3 -m http.server 8000` and open `http://127.0.0.1:8000`.
