@@ -14,7 +14,10 @@
   const TARGET = 0.5;            // target utilization
   const TOL = 0.1;               // HPA tolerance
   const R_MIN = 4, R_MAX = 60;
-  const BURST_LEN = 50, AUTO_GAP = 270, VIEW = 720, SPEED = 20;
+  // A burst rises over RAMP seconds, stays for HOLD and falls over FALL.
+  const RAMP = 30, HOLD = 50, FALL = 20, BURST_LEN = RAMP + HOLD + FALL;
+  // Timed bursts: the next one starts after HPA has released the replicas of the last one.
+  const GAP_MIN = 450, GAP_SPAN = 60, VIEW = 900, SPEED = 30;
   const CHI2 = 5.41;             // one-sided threshold at level 0.01, as in the controller
   const DEFS = [
     { id: "HPA", name: "HPA", v: "--m-hpa", window: 300, lookout: false, note: "300 s window" },
@@ -35,7 +38,7 @@
 
   function demand(t) {
     let q = 200 + 26 * Math.sin(t / 97) + 14 * Math.sin(t / 23 + 1) + (rnd() - 0.5) * 30;
-    for (const b of S.bursts) { const dt = t - b.t; if (dt >= 0 && dt < BURST_LEN) q += b.h * Math.min(1, dt / 3); }
+    for (const b of S.bursts) { const dt = t - b.t; if (dt >= 0 && dt < BURST_LEN) q += b.h * Math.min(1, dt / RAMP, (BURST_LEN - dt) / FALL); }
     return Math.max(0, q);
   }
   const mean = (a, from, to) => { let s = 0, n = 0; for (let i = Math.max(0, from); i < to; i++) { s += a[i]; n++; } return n ? s / n : 0; };
@@ -82,7 +85,7 @@
 
   function step() {
     const t = S.t;
-    if (auto && t >= S.nextAuto) { S.bursts.push({ t, h: height }); S.nextAuto = t + AUTO_GAP; }
+    if (auto && t >= S.nextAuto) { S.bursts.push({ t, h: height }); S.nextAuto = t + GAP_MIN + Math.round(GAP_SPAN * rnd()); }
     const q = demand(t); S.rate.push(q);
     for (const c of S.c) {
       if (S.abs % TS === 0 && S.abs >= 3 * TS) decide(c, t);
@@ -164,6 +167,8 @@
   autoBtn.addEventListener("click", () => setAuto(!auto));
   $("lab-reset").addEventListener("click", () => { reset(); draw(); score(); });
 
+  // For checks from the console: run the model for a number of seconds and return the totals.
+  NK.labSim = (o) => { startup = o.startup; height = o.height; err = o.err; auto = true; reset(); for (let i = 0; i < o.seconds; i++) step(); return S.c.map((c) => [c.d.id, +(100 * c.violSum / c.reqSum).toFixed(2), Math.round(c.podSec)]); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) auto = false;
   reset(); setAuto(auto); out(); size(); score();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = 0; }, { threshold: 0.15 }).observe(cv);
