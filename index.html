@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=5">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/tokens.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body>
 
@@ -26,10 +26,12 @@
 <aside class="blind" id="blind" aria-labelledby="blind-title" hidden>
   <div class="blind-card">
     <p class="blind-title" id="blind-title">This paper is under double-blind review</p>
-    <p>We cover the names, affiliations and links that identify us, and the teaser plays with a disguised voice. If you review the paper, please keep them covered. The eye button in the top bar changes this setting.</p>
+    <p>The anonymized version covers the names, affiliations and links that identify us.</p>
+    <p class="blind-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg><span><strong>The teaser video is anonymized too.</strong> It plays with a disguised voice.</span></p>
+    <p>If you review the paper, please stay with the anonymized version. The eye button in the top bar switches between the two versions.</p>
     <div class="blind-actions">
-      <button class="btn primary" type="button" data-identity="covered">Keep them covered</button>
-      <button class="btn" type="button" data-identity="shown">Show the authors</button>
+      <button class="btn primary" type="button" data-identity="covered">Anonymized version</button>
+      <button class="btn" type="button" data-identity="shown">Deanonymized version</button>
     </div>
   </div>
 </aside>
@@ -134,7 +136,7 @@
         Your browser does not play MP4 video. <a href="assets/video/nakhoda-teaser-anon.mp4">Download the teaser</a>.
       </video>
     </div>
-    <p class="note">Subtitles are available from the CC menu of the player.</p>
+    <p class="note" id="teaser-note">Subtitles are available from the CC menu of the player.</p>
   </div>
 </section>
 
@@ -143,7 +145,7 @@
   <div class="wrap">
     <div class="split">
       <div class="prose">
-        <h2>A burst arrives before the replicas do</h2>
+        <h2>HPA adds replicas late, and requests fail during a burst</h2>
         <p>The Kubernetes autoscaler, HPA, steers the utilization of the pods to a target. During a burst, three delays add up, and requests in this reaction gap miss their service-level objective (SLO).</p>
         <ol class="delays" id="delays">
           <li data-d="0"><b>The next decision.</b> HPA acts at its next control period.</li>
@@ -398,14 +400,14 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/data/identity.js?v=5"></script>
-<script src="assets/data/fig1_runs.js?v=5"></script>
-<script src="assets/data/frontier.js?v=5"></script>
-<script src="assets/data/demo.js?v=5"></script>
-<script src="assets/js/site.js?v=5"></script>
-<script src="assets/js/logbook.js?v=5"></script>
-<script src="assets/js/tick.js?v=5"></script>
-<script src="assets/js/frontier.js?v=5"></script>
-<script src="assets/js/charts.js?v=5"></script>
+<script src="assets/data/identity.js?v=6"></script>
+<script src="assets/data/fig1_runs.js?v=6"></script>
+<script src="assets/data/frontier.js?v=6"></script>
+<script src="assets/data/demo.js?v=6"></script>
+<script src="assets/js/site.js?v=6"></script>
+<script src="assets/js/logbook.js?v=6"></script>
+<script src="assets/js/tick.js?v=6"></script>
+<script src="assets/js/frontier.js?v=6"></script>
+<script src="assets/js/charts.js?v=6"></script>
 </body>
 </html>
