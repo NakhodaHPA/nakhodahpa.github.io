@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body>
 
@@ -83,8 +83,8 @@
     <div class="hero-text">
       <p class="eyebrow">Under review</p>
       <h1><span class="name">Nakhoda</span><span class="title">Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</span></h1>
-      <p class="byline"><span class="idc" data-id="authors" data-w="34"></span></p>
-      <p class="affil"><span class="idc" data-id="affiliations" data-w="26"></span></p>
+      <p class="byline"><span class="idc" data-id="authors" data-w="60"></span></p>
+      <p class="affil"><span class="idc" data-id="affiliations" data-w="46"></span></p>
       <p class="lead">Cloud services add replicas when load rises. The default Kubernetes autoscaler reacts to utilization, and utilization rises after a burst has begun. Nakhoda adds replicas on the request rate and removes them on utilization.</p>
       <div class="cta">
         <button class="btn primary" id="paper-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</button>
@@ -117,7 +117,7 @@
         <span class="lb-clock"><output id="lb-time">0</output> s</span>
         <button class="chip" id="lb-speed" type="button" aria-label="Replay speed">30×</button>
       </div>
-      <figcaption>Three runs that we measured on our Kubernetes cluster, one per controller, on a production trace with three timed bursts. The bars grow with the replay. Cost is the area under the replica curve, in pod-seconds.</figcaption>
+      <figcaption>Three runs that we measured on our Kubernetes cluster, one per controller, on a production trace with three timed bursts. The bars grow with the replay, and violations are a share of the requests of a run. Cost is the area under the replica curve, in pod-seconds.</figcaption>
     </figure>
   </div>
 </header>
@@ -281,7 +281,7 @@
 <section class="section lab-section" id="lab">
   <div class="wrap">
     <h2>Send a burst and compare three autoscalers</h2>
-    <p class="sub">This model runs in your browser and follows the rules of the three controllers on shared traffic. HPA keeps replicas for minutes after a burst. FastHPA and Nakhoda release them an order of magnitude faster. The measurements from our cluster follow in the next section.</p>
+    <p class="sub">This model runs in your browser and follows the rules of the three controllers on shared traffic. HPA keeps replicas for minutes after a burst, and FastHPA and Nakhoda release them an order of magnitude faster. The timed bursts arrive shortly after HPA has released its replicas, as in our evaluation. The measurements from our cluster follow in the next section.</p>
     <div class="lab">
       <div class="lab-stage">
         <ul class="key" aria-label="Legend">
@@ -298,7 +298,7 @@
       <div class="lab-panel">
         <div class="lab-buttons">
           <button class="btn primary" id="lab-burst" type="button">Send a burst</button>
-          <button class="btn" id="lab-auto" type="button" aria-pressed="false">Repeat bursts</button>
+          <button class="btn" id="lab-auto" type="button" aria-pressed="false">Timed bursts</button>
           <button class="btn ghost" id="lab-reset" type="button">Reset</button>
         </div>
         <label class="ctl"><span>Pod startup delay, up to <output id="lab-do"></output></span><input id="lab-d" type="range" min="5" max="120" step="5" value="45"></label>
@@ -426,7 +426,7 @@
 <footer class="footer">
   <svg class="waves" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-16 120-16 180 0s120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0"/></svg>
   <div class="wrap foot">
-    <p><span class="idc" data-id="footer" data-w="30"></span></p>
+    <p><span class="idc" data-id="footer" data-w="48"></span></p>
     <p class="small">The fonts and scripts come from this site, and the page runs without trackers. Site code under the MIT License.</p>
   </div>
 </footer>
@@ -437,15 +437,15 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/data/identity.js?v=3"></script>
-<script src="assets/data/fig1_runs.js?v=3"></script>
-<script src="assets/data/frontier.js?v=3"></script>
-<script src="assets/data/demo.js?v=3"></script>
-<script src="assets/js/site.js?v=3"></script>
-<script src="assets/js/logbook.js?v=3"></script>
-<script src="assets/js/tick.js?v=3"></script>
-<script src="assets/js/lab.js?v=3"></script>
-<script src="assets/js/frontier.js?v=3"></script>
-<script src="assets/js/charts.js?v=3"></script>
+<script src="assets/data/identity.js?v=4"></script>
+<script src="assets/data/fig1_runs.js?v=4"></script>
+<script src="assets/data/frontier.js?v=4"></script>
+<script src="assets/data/demo.js?v=4"></script>
+<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/logbook.js?v=4"></script>
+<script src="assets/js/tick.js?v=4"></script>
+<script src="assets/js/lab.js?v=4"></script>
+<script src="assets/js/frontier.js?v=4"></script>
+<script src="assets/js/charts.js?v=4"></script>
 </body>
 </html>
