@@ -8,8 +8,7 @@ a burst, and removes them on utilization, the signal that measures the work on t
 
 ## What the page contains
 
-The hero replays three runs that we measured on our cluster, one per controller. The Storm Lab
-is a small model of HPA, FastHPA and Nakhoda that runs in the browser. The frontier chart shows
+The hero replays three runs that we measured on our cluster, one per controller. The frontier chart shows
 the result table of the paper for five services. The demo section links to a recorded run of the
 local demo.
 
@@ -34,11 +33,11 @@ assets/css/site.css       layout and components
 assets/js/site.js         theme, identity cover, navigation
 assets/js/logbook.js      replay of the three measured runs in the hero
 assets/js/tick.js         one control period of Algorithm 1, step by step
-assets/js/lab.js          Storm Lab, the model of three autoscalers
+assets/js/charts.js       bar charts of the results and the demo requirements
 assets/js/frontier.js     cost and reliability frontiers
 assets/data/              measured data as scripts, written by design/build_site_data.py
-assets/fonts/             Libertinus Serif and IBM Plex (SIL Open Font License)
-assets/video/             teaser, subtitles and poster
+assets/fonts/             CMU Sans Serif and IBM Plex Mono (SIL Open Font License)
+assets/video/             teaser with the authors' voice and with a disguised voice, subtitles, poster
 replay/                   recorded run of the local demo, exported from the demo repository
 ```
 
