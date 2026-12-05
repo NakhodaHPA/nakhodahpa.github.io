@@ -1,58 +1,31 @@
-# Nakhoda project page
+# Nakhoda
 
-Source of the project page for the paper "Weathering Traffic Storms: Lowering Cost and SLO
-Violations of Cloud Services with the Nakhoda Autoscaler". The paper is under double-blind review.
+**Project page: [nakhodahpa.github.io](https://nakhodahpa.github.io/)**, with the teaser, the results and a demo that runs on your PC or laptop.
 
-Nakhoda is a Kubernetes autoscaler. It adds replicas on the request rate, the earliest signal of
-a burst, and removes them on utilization, the signal that measures the work on the pods.
+This repository holds the source of the project page for the paper "Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler", which is under double-blind review.
 
-## What the page contains
+Nakhoda is a Kubernetes autoscaler. The default autoscaler, HPA, reacts to utilization, and utilization rises after a burst has begun. Operators therefore keep spare replicas for minutes after each burst. Nakhoda adds replicas when the request rate grows and removes them based on utilization, so it reacts early and releases idle replicas an order of magnitude faster than HPA.
 
-The hero replays three runs that we measured on our cluster, one per controller. The frontier chart shows
-the result table of the paper for five services. The demo section explains how to run the
-local demo.
+![Replicas of FastHPA, HPA and Nakhoda over one run with timed bursts](assets/readme/main-figure.png)
 
-## Double-blind review
+*Huawei traffic with bursts on a web application, at a target of 50%. FastHPA reacts late, HPA holds its peak size for minutes, and Nakhoda follows the bursts.*
 
-The page covers author names, affiliations and repository links until the visitor asks for them.
-The identity data is stored encoded in `assets/data/identity.js` and is decoded in the browser
-after the visitor chooses to see it. The plain source of this file stays outside this repository.
+## Architecture
 
-The cover is a courtesy for reviewers and it does not make the site anonymous. Anyone who looks
-for the names can decode the file, and the commit history of a repository shows its authors.
-Check the rules of the venue before the address of this page appears in a submission.
+![Architecture of Nakhoda: Lookout, Anchor, decision engine and policy between observability and Kubernetes](assets/readme/architecture.png)
 
-## Structure
+*The Lookout turns request growth into replicas with a capacity model, optionally with a calibrated forecast. The Anchor runs the scaling heuristics on utilization. The decision engine takes the larger of the two for scale-up and follows the Anchor for scale-down, and the policy stage writes the replica count to the Deployment.*
 
-A static site without a build step or a framework. It loads no resources from third parties.
+## Results
 
-```text
-index.html                page content and the inline figures
-assets/css/tokens.css     colors and fonts, shared with the demo dashboard and the teaser
-assets/css/site.css       layout and components
-assets/js/site.js         theme, identity cover, navigation
-assets/js/logbook.js      replay of the three measured runs in the hero
-assets/js/tick.js         one control period of Algorithm 1, step by step
-assets/js/charts.js       bar charts of the results and the demo requirements
-assets/js/frontier.js     cost and reliability frontiers
-assets/data/              measured data as scripts, written by design/build_site_data.py
-assets/fonts/             CMU Sans Serif and IBM Plex Mono (SIL Open Font License)
-assets/video/             teaser with the authors' voice and with a disguised voice, subtitles, poster
-```
+We compare Nakhoda with six autoscalers on a Kubernetes cluster, with five services and three production traces.
 
-Preview it with `python3 -m http.server 8000` and open `http://127.0.0.1:8000`.
+- With timed bursts, Nakhoda keeps violations at or below 5% on the five services.
+- Where a baseline also meets this limit, we use 13 to 50% fewer pod-seconds than the cheapest one.
+- When the capacity model requests half of the needed replicas, violations stay below 5%.
 
-`index.html` loads the stylesheets and scripts with a version (`?v=1`). Raise it with every
-change, so browsers do not combine a new page with cached old files.
+![Cost and violations of the autoscalers at several settings, per service](assets/readme/frontier.png)
 
-## Data
+*Cost and reliability Pareto frontiers, with timed bursts (top two rows) and benign traffic (bottom row). A point is one autoscaler at one setting; points toward the upper right are cheaper and more reliable.*
 
-`assets/data/fig1_runs.js` holds the per-second series of the three runs behind Fig. 1 of the
-paper (web application, Huawei trace with timed bursts, target utilization of 50%).
-`assets/data/frontier.js` holds the mean cost and violation rate of every controller and setting,
-with the range across runs. Both come from the result tables of the paper with the selection
-rules of its figure scripts.
-
-## License
-
-The site code is under the MIT License. The fonts are under the SIL Open Font License.
+Preview the page locally with `python3 -m http.server 8000`. The site code is under the MIT License, and the fonts are under the SIL Open Font License.
