@@ -434,3 +434,15 @@ body { font-size: 18px; line-height: 1.55; }
 .gbars.two .vb-bar { max-width: 44px; } .gbars.two .vb-val { font-size: .86rem; } .gbars.two .vb-labels span { font-size: .86rem; }
 .hero .cta .btn { padding: 9px 13px; }
 .vb-labels span { white-space: normal; overflow: visible; line-height: 1.1; font-size: .7rem; }
+
+/* third pass: justified text, three findings, bar charts with a y axis */
+.sub, .prose p, .lead, .card p, .findings p, .lab-foot, figcaption, .blind p, .cover-note, .tick p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.findings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+.findings h3 { min-height: 2.5em; }
+.vb.ticked .vb-plot { position: relative; margin-left: 30px; border-left: 1.5px solid var(--text); }
+.vb.ticked .vb-labels { margin-left: 30px; }
+.vb-tick { position: absolute; left: -30px; width: 24px; bottom: var(--y); transform: translateY(50%); text-align: right; font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.vb-tick::after { content: ""; position: absolute; left: 26px; top: 50%; width: 5px; border-top: 1.5px solid var(--text); }
+.vb-plot .vb-sep { align-self: stretch; border-left: 1.5px dashed var(--line); flex: none; }
+.vb-labels .vb-sep { flex: none; width: 1.5px; }

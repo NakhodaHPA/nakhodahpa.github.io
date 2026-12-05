@@ -19,7 +19,7 @@
     const ratio = u / TARGET, hpa = Math.abs(ratio - 1) <= 0.1 ? r : Math.max(R_MIN, Math.ceil(r * ratio));
     let target, why;
     if (lost) { target = hpa; why = "The request rate is missing, so the Anchor decides."; }
-    else if (req > r) { target = Math.max(hpa, req); why = target === req && req > hpa ? "Requests grow. The Lookout asks for more than the Anchor, so its count is the target." : "Requests grow, and the Anchor asks for at least as many replicas."; }
+    else if (req > r) { target = Math.max(hpa, req); why = target === req && req > hpa ? "Requests grow. The Lookout requests more than the Anchor, so its count is the target." : "Requests grow, and the Anchor requests at least as many replicas."; }
     else { target = hpa; why = hpa < r ? "The request rate does not grow. The Anchor decides, and it removes replicas after a short hold." : hpa > r ? "The request rate does not grow. The Anchor decides, and it adds replicas on utilization." : "The request rate does not grow, and utilization is at the target. The count stays."; }
     const row = (c, ph, ex, val, cls) => '<li style="--c:var(' + c + ')"' + (cls ? ' class="' + cls + '"' : "") + '><span class="ph">' + ph + '</span><span class="ex">' + ex + '</span><span class="val">' + val + "</span></li>";
     el.steps.innerHTML =
