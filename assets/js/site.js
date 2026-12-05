@@ -21,14 +21,16 @@
     },
     // Vertical bars that can grow: items are {label, color, value, text}.
     vbars(el, o) {
+      const lo = o.min || 0, hi = o.max || Math.max(1e-9, ...o.items.map((it) => it.value));
       if (!el._vb) {
         el.className = "vb" + (o.hatched ? " hatched" : "");
-        el.innerHTML = (o.title ? '<div class="vb-title">' + o.title + "</div>" : "") + '<div class="vb-plot">' + o.items.map((it) => '<div class="vb-col"><span class="vb-val"></span><span class="vb-bar" style="--c:' + it.color + '"></span></div>').join("") +
-          '</div><div class="vb-labels">' + o.items.map((it) => "<span>" + it.label + "</span>").join("") + "</div>";
+        el.innerHTML = (o.title ? '<div class="vb-title">' + o.title + "</div>" : "") + '<div class="vb-plot">' + (o.ticks ? o.ticks.map((v) => '<span class="vb-tick" style="--y:' + (((v - lo) / (hi - lo)) * 82).toFixed(1) + '%">' + v + "</span>").join("") : "") +
+          o.items.map((it, i) => (o.sep === i ? '<i class="vb-sep"></i>' : "") + '<div class="vb-col"><span class="vb-val"></span><span class="vb-bar" style="--c:' + it.color + '"></span></div>').join("") +
+          '</div><div class="vb-labels">' + o.items.map((it, i) => (o.sep === i ? '<i class="vb-sep"></i>' : "") + "<span>" + it.label + "</span>").join("") + "</div>";
+        if (o.ticks) el.classList.add("ticked");
         el._vb = { vals: el.querySelectorAll(".vb-val"), bars: el.querySelectorAll(".vb-bar") };
       }
-      const max = o.max || Math.max(1e-9, ...o.items.map((it) => it.value));
-      o.items.forEach((it, i) => { el._vb.vals[i].textContent = it.text; el._vb.bars[i].style.setProperty("--h", Math.max(0, Math.min(100, (it.value / max) * 82)) + "%"); });
+      o.items.forEach((it, i) => { el._vb.vals[i].textContent = it.text; el._vb.bars[i].style.setProperty("--h", Math.max(0, Math.min(100, ((it.value - lo) / (hi - lo)) * 82)) + "%"); });
     },
     fmt: (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }),
   };
