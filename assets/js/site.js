@@ -91,9 +91,12 @@
     if (vid && !vid.currentSrc.endsWith(want)) { const t = vid.currentTime, playing = !vid.paused; vid.querySelector("source").src = want; vid.load(); if (t) vid.currentTime = t; if (playing) vid.play(); }
     const idBtn = $("#identity");
     idBtn.setAttribute("aria-pressed", String(shown));
-    const lab = shown ? "Author details are shown. Cover them" : "Author details are covered. Show them";
+    const lab = shown ? "Deanonymized version. Switch to the anonymized version" : "Anonymized version. Switch to the deanonymized version";
     idBtn.setAttribute("aria-label", lab); idBtn.title = lab;
-    $(".icon-label", idBtn).textContent = shown ? "Authors shown" : "Authors covered";
+    $(".icon-label", idBtn).textContent = shown ? "Deanonymized version" : "Anonymized version";
+    const note = $("#teaser-note");
+    if (note) note.innerHTML = shown ? "Subtitles are available from the CC menu of the player."
+      : "* This teaser plays with a disguised voice for double-blind review. For the actual voice, choose <b>Deanonymized version</b> with the eye button in the top bar. Subtitles are available from the CC menu of the player.";
     $$(".idc").forEach((el) => {
       el.style.setProperty("--w", el.dataset.w || 20);
       if (!shown) { el.textContent = ""; el.title = "Covered for double-blind review"; el.setAttribute("aria-label", "covered for double-blind review"); return; }
