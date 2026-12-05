@@ -71,7 +71,8 @@
     });
     const item = (L, value, text) => ({ label: L.meta.name, color: "var(" + L.meta.v + ")", value, text });
     NK.vbars(costEl, { title: "Cost (thousand pod-s)", max: costMax, items: lanes.map((L) => item(L, L.pod[now], (L.pod[now] / 1000).toFixed(1))) });
-    NK.vbars(vioEl, { title: "SLO violations", hatched: true, max: vioMax, items: lanes.map((L) => { const r = L.req[now] > 0 ? (100 * L.vio[now]) / L.req[now] : 0; return item(L, r, r.toFixed(1) + "%"); }) });
+    // Violations as a share of the requests of the run, so the bar grows to the final rate.
+    NK.vbars(vioEl, { title: "SLO violations", hatched: true, max: vioMax, items: lanes.map((L) => { const all = L.req[L.req.length - 1], r = all > 0 ? (100 * L.vio[now]) / all : 0; return item(L, r, r.toFixed(1) + "%"); }) });
     clock.textContent = now; scrub.value = now;
   }
 
