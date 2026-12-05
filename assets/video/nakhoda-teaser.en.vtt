@@ -1,69 +1,65 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:03.559
-Cloud services add replicas when load rises.
+00:00:00.500 --> 00:00:03.652
+Cloud services add replicas when the load rises.
 
 2
-00:00:03.671 --> 00:00:10.227
-But the Kubernetes autoscaler reacts to utilization, and utilization rises after a burst has begun.
+00:00:03.764 --> 00:00:10.863
+The Kubernetes autoscaler, HPA, reacts to utilization, and utilization rises late in a burst.
 
 3
-00:00:10.339 --> 00:00:15.735
-New pods then need about a minute to start. In this gap, requests slow down or fail.
+00:00:10.975 --> 00:00:15.465
+New pods need about a minute to start, so requests slow down or fail.
 
 4
-00:00:15.847 --> 00:00:20.383
-Operators hide the gap by keeping spare replicas for minutes after a burst.
+00:00:15.577 --> 00:00:20.438
+To hide this delay, operators keep spare replicas for minutes after a burst.
 
 5
-00:00:20.495 --> 00:00:24.076
-That costs money, and a shorter hold brings the gap back.
+00:00:20.550 --> 00:00:24.651
+These replicas cost money, and a shorter hold brings the delay back.
 
 6
-00:00:24.188 --> 00:00:32.161
-Other autoscalers act earlier, but they add and remove replicas on one signal. An error in it removes replicas that the service still needs.
+00:00:24.763 --> 00:00:32.608
+Other autoscalers react earlier, but one signal adds and removes their replicas. A wrong signal removes replicas that are still needed.
 
 7
-00:00:32.273 --> 00:00:35.555
-We present Nakhoda, Persian for a ship's captain.
+00:00:32.720 --> 00:00:36.281
+We present Nakhoda, the Persian word for a ship's captain.
 
 8
-00:00:35.667 --> 00:00:40.262
-Nakhoda adds replicas on the request rate, the earliest signal of a burst,
+00:00:36.393 --> 00:00:41.800
+Nakhoda adds replicas when the request rate grows, since requests show a burst first,
 
 9
-00:00:40.374 --> 00:00:45.038
-and removes them on utilization, the signal that measures the work on the pods.
+00:00:41.912 --> 00:00:46.286
+and it removes replicas based on utilization, the work on the pods.
 
 10
-00:00:45.150 --> 00:00:49.939
-The Lookout turns the growth in requests into replicas, with a capacity model.
+00:00:46.398 --> 00:00:55.886
+The Lookout turns request growth into replicas with a capacity model. A quick test spots a burst early, and an optional forecast prepares for bursts that recur.
 
 11
-00:00:50.051 --> 00:00:56.997
-The Anchor runs the HPA heuristics. It can add replicas at any time, and removing them is its decision.
+00:00:55.998 --> 00:01:01.493
+The Anchor runs the usual scaling heuristics on utilization and decides when replicas leave.
 
 12
-00:00:57.109 --> 00:01:02.083
+00:01:01.605 --> 00:01:06.580
 So Nakhoda releases idle replicas an order of magnitude faster than HPA.
 
 13
-00:01:02.195 --> 00:01:10.310
-Here are three runs on our cluster. HPA holds its peak, FastHPA reacts late, and Nakhoda follows the bursts.
+00:01:06.692 --> 00:01:17.651
+Here are three runs from our cluster. HPA holds replicas between bursts. FastHPA releases them and then reacts late. Nakhoda adds replicas as requests grow.
 
 14
-00:01:10.422 --> 00:01:18.453
-Against six autoscalers, on five services and three production traces, Nakhoda stays under four percent of violations,
+00:01:17.763 --> 00:01:25.771
+Against six autoscalers, five services and three production traces, Nakhoda keeps violations at or below five percent,
 
 15
-00:01:18.565 --> 00:01:23.403
-and costs up to fifty percent less than the cheapest baseline that is as reliable.
+00:01:25.883 --> 00:01:31.093
+and needs up to fifty percent fewer resources than the cheapest baseline that meets this limit.
 
 16
-00:01:23.515 --> 00:01:28.910
-With a wrong capacity model or a lost request rate, it keeps scaling on utilization.
-
-17
-00:01:29.022 --> 00:01:33.272
-Read the paper, try the Storm Lab, and run the demo on your laptop.
+00:01:31.205 --> 00:01:35.750
+The paper, the code, and a demo for your laptop are on our project page.

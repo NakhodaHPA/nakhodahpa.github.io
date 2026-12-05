@@ -25,7 +25,7 @@
     el.steps.innerHTML =
       row("--p-observe", "Observe", lost ? "The ingress rate is <b>missing</b>. Utilization is <b>" + u + "%</b>." : "The rate went from <b>" + w0 + "</b> to <b>" + w1 + " req/s</b>. Utilization is <b>" + u + "%</b>.", "") +
       row("--p-lookout", "Lookout", lost ? "The Lookout waits for the request rate to return." : "The model gives <b>" + c0 + "</b> replicas for the previous rate and <b>" + c1 + "</b> for the last one. Growth adds <b>" + dObs + "</b>, capped at " + c1 + ".", lost ? "" : req) +
-      row("--p-anchor", "Anchor", "The HPA heuristics on <b>" + r + "</b> replicas at " + u + "% with a target of " + TARGET + "%.", hpa) +
+      row("--p-anchor", "Anchor", "The scaling heuristics on <b>" + r + "</b> replicas at " + u + "% with a target of " + TARGET + "%.", hpa) +
       row("--p-fuse", "Fuse", why, target, "result");
   }
   const presets = {
