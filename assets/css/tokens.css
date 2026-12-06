@@ -1,15 +1,16 @@
 /* Nakhoda design tokens. Shared by the landing page, the demo dashboard and the teaser.
    Colors come from the Persian palette of the paper's figures, and each controller
-   keeps the color it has in the paper. The fonts are CMU Sans Serif and IBM Plex Mono (SIL OFL), served from the site itself. */
+   keeps the color it has in the paper. The fonts are CMU Sans Serif, Vazirmatn for Persian, and IBM Plex Mono (SIL OFL), served from the site itself. */
 
 @font-face { font-family: "CMU Sans Serif"; font-weight: 400; font-display: swap; src: url("../fonts/cmunss.otf") format("opentype"); }
 @font-face { font-family: "CMU Sans Serif"; font-weight: 700; font-display: swap; src: url("../fonts/cmunsx.otf") format("opentype"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 400; font-display: swap; src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono-600-normal.woff2") format("woff2"); }
 
 :root {
-  --sans: "CMU Sans Serif", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "CMU Sans Serif", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: var(--sans);   /* headings use the text face, as on the MitraFSnap page */
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 

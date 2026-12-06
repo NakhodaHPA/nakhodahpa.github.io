@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=6">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/tokens.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body>
 
@@ -87,7 +87,10 @@
       <h1><span class="name">Nakhoda</span><span class="title">Weathering Traffic Storms: Lowering Cost and SLO Violations of Cloud Services with the Nakhoda Autoscaler</span></h1>
       <p class="byline"><span class="idc" data-id="authors" data-w="60"></span></p>
       <p class="affil"><span class="idc" data-id="affiliations" data-w="46"></span></p>
-      <p class="lead">Cloud services add replicas when load rises. The default Kubernetes autoscaler reacts to utilization, and utilization rises after a burst has begun. Nakhoda adds replicas on the request rate and removes them on utilization.</p>
+      <details class="abstract">
+        <summary>Abstract</summary>
+        <p>Cloud services add replicas when load rises. The default Kubernetes autoscaler, HPA, reacts to resource utilization. Because utilization rises after a burst has begun and new replicas take time to start, requests slow down or fail in the meantime. Operators cover this gap by keeping extra replicas long after each burst, assuming the next storm may arrive soon. These idle replicas cost resources and money, yet still the service is exposed to bursts that arrive right after a scale-down, including bursts scheduled on purpose. Predictive and request-based autoscalers react earlier, but they use one signal to add and to remove replicas. When that signal is wrong, they add replicas the service does not need, or they remove replicas it still needs. We present Nakhoda, an autoscaler that adds replicas based on the fastest signal available and removes them based on the work on its pods. Nakhoda unifies the two signals and bounds each one. Our capacity model of the service turns the growth in requests into replicas, and our optional forecast adds replicas ahead of bursts that recur. We compare our autoscaler with six others, including HPA, a predictive autoscaler, and KEDA, on a Kubernetes cluster. We use several services and three production traces, with and without timed bursts. Nakhoda mostly stays on the cost–reliability Pareto frontier or extends it. On real-world traces, we keep violations under 5% of requests on every service. Where a baseline also stays under this limit, we use up to 50% fewer pod-seconds. With a wrong capacity model or a lost request rate, our autoscaler keeps scaling on utilization and stays reliable.</p>
+      </details>
       <div class="cta">
         <button class="btn primary" id="paper-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</button>
         <a class="btn" href="#teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Teaser</a>
@@ -214,8 +217,10 @@
         <rect class="node opt" x="380" y="130" width="132" height="50" rx="8"/><text class="nt" x="446" y="152" text-anchor="middle">Forecast</text><text class="ns" x="446" y="168" text-anchor="middle">optional</text>
         <rect class="node" x="380" y="62" width="132" height="56" rx="8"/><text class="nt" x="446" y="86" text-anchor="middle">Capacity model</text><text class="ns" x="446" y="104" text-anchor="middle">rate to replicas</text>
         <rect class="node" x="536" y="62" width="124" height="118" rx="8"/><text class="nt" x="598" y="110" text-anchor="middle">Growth</text><text class="ns" x="598" y="128" text-anchor="middle">observed</text><text class="ns" x="598" y="144" text-anchor="middle">plus forecast</text>
-        <rect class="group anchor" x="206" y="232" width="470" height="116" rx="12"/><text class="gt anchor" x="224" y="258">Anchor</text>
-        <rect class="node" x="380" y="266" width="280" height="56" rx="8"/><text class="nt" x="520" y="290" text-anchor="middle">scaling heuristics</text><text class="ns" x="520" y="308" text-anchor="middle">replicas from utilization</text>
+        <rect class="group anchor" x="206" y="232" width="470" height="116" rx="12"/><text class="gt anchor" x="224" y="258">Anchor, the scaling heuristics of HPA</text>
+        <rect class="node" x="224" y="266" width="132" height="56" rx="8"/><text class="nt" x="290" y="290" text-anchor="middle">Utilization ratio</text><text class="ns" x="290" y="308" text-anchor="middle">measured over target</text>
+        <rect class="node" x="380" y="266" width="132" height="56" rx="8"/><text class="nt" x="446" y="290" text-anchor="middle">Tolerance</text><text class="ns" x="446" y="308" text-anchor="middle">skips small changes</text>
+        <rect class="node" x="536" y="266" width="124" height="56" rx="8"/><text class="nt" x="598" y="290" text-anchor="middle">Replica count</text><text class="ns" x="598" y="308" text-anchor="middle">replicas times ratio</text>
         <rect class="node fuse" x="724" y="150" width="128" height="72" rx="8"/><text class="nt" x="788" y="180" text-anchor="middle">Decision engine</text><text class="ns" x="788" y="198" text-anchor="middle">fuses both paths</text>
         <rect class="node" x="892" y="150" width="76" height="72" rx="8"/><text class="nt" x="930" y="180" text-anchor="middle">Policy</text><text class="ns" x="930" y="198" text-anchor="middle">bounds</text>
         <rect class="node in" x="1000" y="150" width="68" height="72" rx="8"/><text class="nt" x="1034" y="180" text-anchor="middle">Scale</text><text class="ns" x="1034" y="198" text-anchor="middle">replicas</text>
@@ -224,7 +229,9 @@
         <path class="flow" d="M290 118V128" marker-end="url(#ah)"/>
         <path class="flow dashed" d="M446 130V120" marker-end="url(#ah)"/>
         <path class="flow" d="M512 90H534" marker-end="url(#ah)"/>
-        <path class="flow" d="M164 290H378" marker-end="url(#ah)"/>
+        <path class="flow" d="M164 290H222" marker-end="url(#ah)"/>
+        <path class="flow" d="M356 294H378" marker-end="url(#ah)"/>
+        <path class="flow" d="M512 294H534" marker-end="url(#ah)"/>
         <path class="flow up" d="M660 120H700V172H722" marker-end="url(#ah)"/>
         <path class="flow down" d="M660 294H700V202H722" marker-end="url(#ah)"/>
         <path class="flow" d="M852 186H890" marker-end="url(#ah)"/>
@@ -390,7 +397,7 @@
   <svg class="waves" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c60-16 120-16 180 0s120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0 120-16 180 0 120 16 180 0"/></svg>
   <div class="wrap foot">
     <p><span class="idc" data-id="footer" data-w="48"></span></p>
-    <p class="small">MIT License</p>
+    <p class="small">© 2026 <span class="idc" data-id="copyright" data-w="16"></span>. MIT License</p>
   </div>
 </footer>
 
@@ -400,11 +407,11 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/data/identity.js?v=6"></script>
+<script src="assets/data/identity.js?v=8"></script>
 <script src="assets/data/fig1_runs.js?v=6"></script>
 <script src="assets/data/frontier.js?v=6"></script>
 <script src="assets/data/demo.js?v=6"></script>
-<script src="assets/js/site.js?v=6"></script>
+<script src="assets/js/site.js?v=8"></script>
 <script src="assets/js/logbook.js?v=6"></script>
 <script src="assets/js/tick.js?v=6"></script>
 <script src="assets/js/frontier.js?v=6"></script>

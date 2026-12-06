@@ -107,6 +107,8 @@
       } else if (el.dataset.id === "affiliations") {
         const many = d.affiliations.length > 1;
         el.innerHTML = d.affiliations.map((a, i) => (many ? "<sup>" + (i + 1) + "</sup>" : "") + esc(a)).join(" &nbsp; ");
+      } else if (el.dataset.id === "copyright") {
+        el.innerHTML = '<a href="' + esc(d.owner.url) + '">' + esc(d.owner.name) + "</a>";
       } else el.textContent = d[el.dataset.id] || "";
     });
     $$(".idlink").forEach((a) => {
@@ -122,10 +124,18 @@
     const rel = $("#related"); if (rel) { const txt = shown ? (decode().related_bib || "") : ""; rel.hidden = !txt; $("#related-bib code").textContent = txt; }
     const bundle = $("#bundle"); if (bundle) bundle.hidden = shown || !bundle.dataset.ready;
   }
-  function setIdentity(v) { root.dataset.identity = v; root.dataset.asked = "yes"; store("nakhoda-identity", v); applyIdentity(); $("#blind").hidden = true; }
+  // Links to other pages open in a new tab. Links to sections of this page stay in it.
+  function newTabs() {
+    $$("a[href]").forEach((a) => {
+      const external = !a.getAttribute("href").startsWith("#");
+      a.target = external ? "_blank" : "_self";
+      if (external && !/noopener/.test(a.rel)) a.rel = (a.rel + " noopener").trim();
+    });
+  }
+  function setIdentity(v) { root.dataset.identity = v; root.dataset.asked = "yes"; store("nakhoda-identity", v); applyIdentity(); newTabs(); $("#blind").hidden = true; }
   $("#identity").addEventListener("click", () => setIdentity(root.dataset.identity === "shown" ? "covered" : "shown"));
   $$("#blind [data-identity]").forEach((b) => b.addEventListener("click", () => setIdentity(b.dataset.identity)));
-  speckle(); applyIdentity();
+  speckle(); applyIdentity(); newTabs();
   if (root.dataset.asked === "no") $("#blind").hidden = false;
   // The anonymized bundle is offered only if it has been built into the site.
   fetch("assets/nakhoda-anonymous-source.zip", { method: "HEAD" }).then((r) => {
@@ -169,7 +179,7 @@
   // ---------- the paper button ----------
   let toastTimer = 0;
   $("#paper-btn").addEventListener("click", () => {
-    const url = window.NAKHODA_PAPER_URL; if (url) { location.href = url; return; }
+    const url = window.NAKHODA_PAPER_URL; if (url) { window.open(url, "_blank", "noopener"); return; }
     const t = $("#toast"); t.textContent = "The paper is coming to arXiv soon. This button opens it once it is online."; t.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 4200);
   });
