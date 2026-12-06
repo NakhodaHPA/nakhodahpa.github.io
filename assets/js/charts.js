@@ -34,13 +34,13 @@
     const A = "var(--m-nakhoda)", R = "var(--violation)", H = "var(--m-hpa)", P = "var(--m-phpa)";
     const list = [
       { h: "With a capacity model wrong by half, Nakhoda stays reliable", title: "SLO violations", hatched: true,
-        items: [["From the model", R, 34, "34%"], ["Nakhoda", A, 4, "about 4%"]],
+        items: [["From the model", R, 34, "34%"], ["Nakhoda", A, 4, "~4%"]],
         p: "The model requests half of the needed replicas. A variant that follows the model fails on a third of the requests, and in Nakhoda the Anchor adds the missing replicas." },
       { h: "When bursts recur, the forecast lowers violations further", title: "SLO violations", hatched: true,
         items: [["HPA", H, 5.7, "5.7%"], ["Predictive HPA", P, 4.5, "4.5%"], ["Nakhoda", A, 3.5, "3.5%"], ["with forecast", A, 2.1, "2.1%"]],
         p: "The forecast requests replicas ahead of a recurring burst for up to 5% more cost." },
       { h: "Over half a day, Nakhoda stays cheaper and more reliable than HPA", title: "Relative to HPA (%)", min: 70, max: 100, ticks: [70, 80, 90, 100], sep: 2,
-        items: [["HPA cost", H, 100, "100"], ["our cost", A, 86, "86"], ["HPA viol.", H, 100, "100"], ["our viol.", A, 80, "about 80"]],
+        items: [["HPA cost", H, 100, "100"], ["our cost", A, 86, "86"], ["HPA viol.", H, 100, "100"], ["our viol.", A, 80, "~80"]],
         p: "On a long run with timed bursts, we use 14% fewer pod-seconds than HPA and have almost 20% fewer violations." },
     ];
     list.forEach((f) => {
