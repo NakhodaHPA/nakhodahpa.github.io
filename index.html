@@ -17,8 +17,8 @@
     d.dataset.asked = id ? "yes" : "no";
   })();
 </script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=8">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/tokens.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
       <svg class="helm" viewBox="0 0 32 32" aria-hidden="true"><use href="#helm"/></svg><span>Nakhoda</span>
     </a>
     <nav class="links" id="nav-links" aria-label="Sections">
-      <a href="#teaser">Teaser</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#results">Results</a><a href="#demo">Run locally</a><a href="#code">Code</a><a href="#cite">Cite</a>
+      <a href="#teaser">Teaser</a><a href="#news">News</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#results">Results</a><a href="#demo">Run locally</a><a href="#code">Code</a><a href="#cite">Cite</a>
     </nav>
     <div class="actions">
       <button id="identity" class="icon" type="button" aria-pressed="false">
@@ -101,7 +101,7 @@
     </div>
 
     <figure class="logbook" id="logbook">
-      <p class="fig-claim">HPA holds its peak, FastHPA reacts late, and Nakhoda follows the bursts.</p>
+      <p class="fig-claim">After each burst, HPA holds its peak for minutes. Nakhoda adds replicas when a burst starts and releases them soon after.</p>
       <ul class="key" aria-label="Legend">
         <li><i class="k-sea"></i>request rate</li>
         <li><i class="k-line"></i>replicas</li>
@@ -142,6 +142,17 @@
     <p class="note" id="teaser-note">Subtitles are available from the CC menu of the player.</p>
   </div>
 </section>
+
+<!-- ================================ NEWS ================================ -->
+<section class="news" id="news" aria-labelledby="news-title">
+  <div class="wrap narrow">
+    <h2 id="news-title">News</h2>
+    <ul class="news-list">
+      <li><time datetime="2026-12-05">December 5, 2026</time><span>The project page is online, with the teaser, the design and the results of the paper.</span></li>
+    </ul>
+  </div>
+</section>
+
 
 <!-- ================================ PROBLEM ================================ -->
 <section class="section" id="problem">
@@ -325,12 +336,10 @@
   <div class="wrap">
     <div class="split even">
       <div class="prose">
-        <h2>Run it locally on your PC or laptop</h2>
-        <p>The demo starts a small Kubernetes cluster in Docker and runs Nakhoda, HPA and FastHPA side by side on copies of a thumbnail service. A dashboard shows the replicas, the violations and the cost.</p>
-        <p>We built Nakhoda for large clusters with many nodes. A laptop shows its logic at a small scale, and results vary between runs and machines.</p>
-        <div class="cta">
-          <a class="btn primary idlink" data-id="repo-demo" href="#code">Demo repository</a>
-        </div>
+        <h2>Run it locally on your PC or laptop <span class="soon">coming soon</span></h2>
+        <p>The demo starts a small Kubernetes cluster in Docker and measures a thumbnail service under Nakhoda, HPA, FastHPA and PredictiveHPA, one autoscaler after the other. A dashboard shows the thumbnails that users get back, the replicas, the violations and the cost. Measuring all four takes about one hour, and our recorded run plays in the meantime.</p>
+        <p class="demo-note"><strong>This is a demo, not a reproduction of the paper.</strong> It shows how Nakhoda behaves on one machine. Our results come from a Kubernetes cluster with many nodes. On a laptop the numbers change from run to run and can be better or worse than in the paper.</p>
+        <p class="note">We are preparing the demo repository and will announce it in the news above.</p>
       </div>
       <div class="runbox">
         <div class="tabs" role="tablist">
@@ -367,7 +376,7 @@
       <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its scaling heuristics, the capacity model and the tests</span></li>
       <li><a class="idlink" data-id="repo-baselines" href="#code">baselines</a><span>the six autoscalers of our comparison</span></li>
       <li><a class="idlink" data-id="repo-experiments" href="#code">experiments</a><span>the services, the traces and the steps that reproduce our measurements</span></li>
-      <li><a class="idlink" data-id="repo-demo" href="#code">demo</a><span>the local demo and its dashboard</span></li>
+      <li><span class="repo-soon">demo</span><span>the local demo and its dashboard, coming soon</span></li>
     </ul>
     <p class="bundle" id="bundle" hidden><a class="btn" href="assets/nakhoda-anonymous-source.zip" download>Download the anonymized source bundle</a></p>
   </div>
@@ -410,11 +419,11 @@
 <script src="assets/data/identity.js?v=8"></script>
 <script src="assets/data/fig1_runs.js?v=6"></script>
 <script src="assets/data/frontier.js?v=6"></script>
-<script src="assets/data/demo.js?v=6"></script>
+<script src="assets/data/demo.js?v=9"></script>
 <script src="assets/js/site.js?v=8"></script>
 <script src="assets/js/logbook.js?v=6"></script>
 <script src="assets/js/tick.js?v=6"></script>
 <script src="assets/js/frontier.js?v=6"></script>
-<script src="assets/js/charts.js?v=6"></script>
+<script src="assets/js/charts.js?v=9"></script>
 </body>
 </html>

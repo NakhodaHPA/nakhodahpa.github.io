@@ -33,7 +33,7 @@
   if (findings) {
     const A = "var(--m-nakhoda)", R = "var(--violation)", H = "var(--m-hpa)", P = "var(--m-phpa)";
     const list = [
-      { h: "A capacity model that is wrong by half does not break scaling", title: "SLO violations", hatched: true,
+      { h: "With a capacity model wrong by half, Nakhoda stays reliable", title: "SLO violations", hatched: true,
         items: [["From the model", R, 34, "34%"], ["Nakhoda", A, 4, "about 4%"]],
         p: "The model requests half of the needed replicas. A variant that follows the model fails on a third of the requests, and in Nakhoda the Anchor adds the missing replicas." },
       { h: "When bursts recur, the forecast lowers violations further", title: "SLO violations", hatched: true,
