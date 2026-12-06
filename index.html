@@ -42,7 +42,7 @@
       <svg class="helm" viewBox="0 0 32 32" aria-hidden="true"><use href="#helm"/></svg><span>Nakhoda</span>
     </a>
     <nav class="links" id="nav-links" aria-label="Sections">
-      <a href="#teaser">Teaser</a><a href="#news">News</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#results">Results</a><a href="#demo">Run locally</a><a href="#code">Code</a><a href="#cite">Cite</a>
+      <a href="#teaser">Teaser</a><a href="#news">News</a><a href="#problem">Problem</a><a href="#design">Design</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="#code">Code</a><a href="#cite">Cite</a>
     </nav>
     <div class="actions">
       <button id="identity" class="icon" type="button" aria-pressed="false">
@@ -94,7 +94,7 @@
       <div class="cta">
         <button class="btn primary" id="paper-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper</button>
         <a class="btn" href="#teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Teaser</a>
-        <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Run locally</a>
+        <a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Demo</a>
         <a class="btn" href="#code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</a>
       </div>
       <p class="etym">Nakhoda (ناخدا) is Persian for a ship's captain.</p>
@@ -148,7 +148,7 @@
   <div class="wrap narrow">
     <h2 id="news-title">News</h2>
     <ul class="news-list">
-      <li><time datetime="2026-12-06">December 6, 2026</time><span>The demo is out. It replays our run in the browser and measures the four autoscalers on your own machine. See <a href="#demo">Run locally</a>.</span></li>
+      <li><time datetime="2026-12-06">December 6, 2026</time><span>The <a href="demo/">demo</a> is out. It replays our run in the browser, and you can run it on your own machine.</span></li>
       <li><time datetime="2026-12-05">December 5, 2026</time><span>The project page is online, with the teaser, the design and the results of the paper.</span></li>
     </ul>
   </div>
@@ -338,31 +338,16 @@
     <div class="split even">
       <div class="prose">
         <h2>Run it locally on your PC or laptop</h2>
-        <p>The demo starts a small Kubernetes cluster in Docker and measures a thumbnail service under Nakhoda, HPA, FastHPA and PredictiveHPA, one autoscaler after the other. A dashboard shows the thumbnails that users get back, the replicas, the violations and the cost. Measuring all four takes about 1.5 hours, and our recorded run plays in the meantime.</p>
-        <p class="demo-note"><strong>This is a demo, not a reproduction of the paper.</strong> It shows how Nakhoda behaves on one machine. Our results come from a Kubernetes cluster with many nodes. On a laptop the numbers change from run to run and can be better or worse than in the paper.</p>
-        <p class="note">The code is in the <a class="idlink" data-id="repo-demo" href="#code">demo</a> repository.</p>
+        <p>The demo page replays our run, with the thumbnails that users get back, the late requests and the cost of Nakhoda, HPA, FastHPA and PredictiveHPA. To measure them on your own machine, download the demo there and run one command. It starts a small Kubernetes cluster in Docker.</p>
+        <p class="demo-note"><strong>This is a demo, not a reproduction of the paper.</strong> On a laptop the numbers change from run to run and can be better or worse than in the paper.</p>
       </div>
       <div class="runbox">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="replay">Replay</button>
-          <button role="tab" aria-selected="false" data-tab="live">Live cluster</button>
+        <p><a class="btn primary" href="demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Open the demo</a></p>
+        <div class="code">
+          <pre id="cmd-run"><code>./demo.sh</code></pre>
+          <button class="copy" data-copy="cmd-run" type="button">Copy</button>
         </div>
-        <div class="code" data-panel="replay">
-          <pre id="cmd-replay"><code>cd demo
-./demo.sh replay      # then open the printed address</code></pre>
-          <button class="copy" data-copy="cmd-replay" type="button">Copy</button>
-        </div>
-        <div class="code" data-panel="live" hidden>
-          <pre id="cmd-live"><code>cd demo
-./demo.sh up          # builds the images and starts the cluster
-./demo.sh down        # removes the demo cluster again</code></pre>
-          <button class="copy" data-copy="cmd-live" type="button">Copy</button>
-        </div>
-        <dl class="reqs" id="demo-reqs">
-          <div><dt>Replay</dt><dd>Python 3 and a browser.</dd></div>
-          <div><dt>Live cluster</dt><dd>Docker, kubectl and Python 3.12, with 12 CPUs and 8 GB of memory for Docker.</dd></div>
-        </dl>
-        <p class="note">On Windows, <code>demo.ps1</code> takes the same arguments.</p>
+        <dl class="reqs" id="demo-reqs"></dl>
       </div>
     </div>
   </div>
@@ -420,7 +405,7 @@
 <script src="assets/data/identity.js?v=8"></script>
 <script src="assets/data/fig1_runs.js?v=6"></script>
 <script src="assets/data/frontier.js?v=6"></script>
-<script src="assets/data/demo.js?v=13"></script>
+<script src="assets/data/demo.js?v=14"></script>
 <script src="assets/js/site.js?v=8"></script>
 <script src="assets/js/logbook.js?v=6"></script>
 <script src="assets/js/tick.js?v=6"></script>
