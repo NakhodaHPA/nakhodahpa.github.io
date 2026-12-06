@@ -36,6 +36,17 @@
   </div>
 </aside>
 
+<dialog class="id-confirm" id="id-confirm" aria-labelledby="id-confirm-title">
+  <form method="dialog">
+    <p class="id-confirm-title" id="id-confirm-title">Show the names of the authors?</p>
+    <p>If you review this paper, please keep the anonymized version. The deanonymized version shows our names, affiliations and links.</p>
+    <div class="id-confirm-actions">
+      <button class="btn primary" value="keep" autofocus>Keep anonymized</button>
+      <button class="btn" value="show">Show the names</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="topbar" id="topbar">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Nakhoda, back to top">
@@ -338,7 +349,7 @@
     <div class="split even">
       <div class="prose">
         <h2>Run it locally on your PC or laptop</h2>
-        <p>The demo page replays our run, with the thumbnails that users get back, the late requests and the cost of Nakhoda, HPA, FastHPA and PredictiveHPA. To measure them on your own machine, download the demo there and run one command. It starts a small Kubernetes cluster in Docker.</p>
+        <p>The demo page replays our run, with the thumbnails that users get back, the late requests and the cost of Nakhoda, HPA, FastHPA and PredictiveHPA. To measure them yourself, download the demo there and run one command. It starts a small Kubernetes cluster in Docker on your machine, not on a server of ours.</p>
         <p class="demo-note"><strong>This is a demo, not a reproduction of the paper.</strong> On a laptop the numbers change from run to run and can be better or worse than in the paper.</p>
       </div>
       <div class="runbox">
