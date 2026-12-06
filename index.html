@@ -148,6 +148,7 @@
   <div class="wrap narrow">
     <h2 id="news-title">News</h2>
     <ul class="news-list">
+      <li><time datetime="2026-12-06">December 6, 2026</time><span>The demo is out. It replays our run in the browser and measures the four autoscalers on your own machine. See <a href="#demo">Run locally</a>.</span></li>
       <li><time datetime="2026-12-05">December 5, 2026</time><span>The project page is online, with the teaser, the design and the results of the paper.</span></li>
     </ul>
   </div>
@@ -336,10 +337,10 @@
   <div class="wrap">
     <div class="split even">
       <div class="prose">
-        <h2>Run it locally on your PC or laptop <span class="soon">coming soon</span></h2>
+        <h2>Run it locally on your PC or laptop</h2>
         <p>The demo starts a small Kubernetes cluster in Docker and measures a thumbnail service under Nakhoda, HPA, FastHPA and PredictiveHPA, one autoscaler after the other. A dashboard shows the thumbnails that users get back, the replicas, the violations and the cost. Measuring all four takes about 1.5 hours, and our recorded run plays in the meantime.</p>
         <p class="demo-note"><strong>This is a demo, not a reproduction of the paper.</strong> It shows how Nakhoda behaves on one machine. Our results come from a Kubernetes cluster with many nodes. On a laptop the numbers change from run to run and can be better or worse than in the paper.</p>
-        <p class="note">We are preparing the demo repository and will announce it in the news above.</p>
+        <p class="note">The code is in the <a class="idlink" data-id="repo-demo" href="#code">demo</a> repository.</p>
       </div>
       <div class="runbox">
         <div class="tabs" role="tablist">
@@ -359,7 +360,7 @@
         </div>
         <dl class="reqs" id="demo-reqs">
           <div><dt>Replay</dt><dd>Python 3 and a browser.</dd></div>
-          <div><dt>Live cluster</dt><dd>Docker and Python 3.</dd></div>
+          <div><dt>Live cluster</dt><dd>Docker, kubectl and Python 3.12, with 12 CPUs and 8 GB of memory for Docker.</dd></div>
         </dl>
         <p class="note">On Windows, <code>demo.ps1</code> takes the same arguments.</p>
       </div>
@@ -376,7 +377,7 @@
       <li><a class="idlink" data-id="repo-autoscaler" href="#code">autoscaler</a><span>the Nakhoda controller, its scaling heuristics, the capacity model and the tests</span></li>
       <li><a class="idlink" data-id="repo-baselines" href="#code">baselines</a><span>the six autoscalers of our comparison</span></li>
       <li><a class="idlink" data-id="repo-experiments" href="#code">experiments</a><span>the services, the traces and the steps that reproduce our measurements</span></li>
-      <li><span class="repo-soon">demo</span><span>the local demo and its dashboard, coming soon</span></li>
+      <li><a class="idlink" data-id="repo-demo" href="#code">demo</a><span>the local demo and its dashboard</span></li>
     </ul>
     <p class="bundle" id="bundle" hidden><a class="btn" href="assets/nakhoda-anonymous-source.zip" download>Download the anonymized source bundle</a></p>
   </div>
