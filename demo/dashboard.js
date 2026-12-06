@@ -881,7 +881,9 @@ const API_VERSION = 1;
 let API = "";
 
 async function fetchConfig(base) {
-  const response = await fetch(`${base}api/config`, { signal: AbortSignal.timeout(4000) });
+  // The browser may hold the request to this machine until the visitor answers its
+  // question about the local network, so we wait long enough for that.
+  const response = await fetch(`${base}api/config`, { signal: AbortSignal.timeout(base ? 90000 : 4000) });
   return response.ok ? response.json() : null;
 }
 
@@ -901,9 +903,8 @@ async function findServer() {
       return found;
     }
     if (found) blocked("This page is newer than your download. Download the demo again, or open");
-    else if (asked) blocked("The demo on your machine does not answer. Is it still running? You can also open");
   } catch (error) {
-    if (asked) blocked("This browser does not let the page reach the demo on your machine. Open");
+    if (asked) blocked("We cannot reach the demo on your machine. If it still runs, your browser keeps this page from reaching it. Open");
   }
   return null;
 }
@@ -917,7 +918,9 @@ async function newerDownload(found) {
   try {
     const site = await fetch("version.json", { cache: "no-store" }).then((response) => response.json());
     if (site.version && found.version && site.version !== found.version) {
-      $("#warning").innerHTML = 'A newer version of the demo is available. <a href="nakhoda-demo.zip" download>Download it again</a>.';
+      const note = document.createElement("span");
+      note.innerHTML = ' A newer version of the demo is available. <a href="nakhoda-demo.zip" download>Download it again</a>.';
+      $("#warning").append(note);
       $("#warning").hidden = false;
     }
   } catch (error) { /* no version file */ }
@@ -1105,12 +1108,20 @@ function applyIdentity() {
 function bindIdentity() {
   speckle();
   applyIdentity();
-  $("#identity").addEventListener("click", () => {
-    const root = document.documentElement;
-    root.dataset.identity = root.dataset.identity === "shown" ? "covered" : "shown";
-    try { localStorage.setItem("nakhoda-identity", root.dataset.identity); } catch (e) { /* private window */ }
+  const root = document.documentElement, reveal = $("#id-confirm");
+  const set = (value) => {
+    root.dataset.identity = value;
+    try { localStorage.setItem("nakhoda-identity", value); } catch (e) { /* private window */ }
     applyIdentity();
+  };
+  // Reviewers should stay anonymized, so the eye button asks before it shows the names.
+  $("#identity").addEventListener("click", () => {
+    if (root.dataset.identity === "shown") return set("covered");
+    if (!reveal.showModal) return set("shown");
+    reveal.returnValue = "keep";
+    reveal.showModal();
   });
+  reveal.addEventListener("close", () => { if (reveal.returnValue === "show") set("shown"); });
 }
 
 // ---------- start ----------

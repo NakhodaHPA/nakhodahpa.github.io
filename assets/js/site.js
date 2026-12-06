@@ -133,7 +133,15 @@
     });
   }
   function setIdentity(v) { root.dataset.identity = v; root.dataset.asked = "yes"; store("nakhoda-identity", v); applyIdentity(); newTabs(); $("#blind").hidden = true; }
-  $("#identity").addEventListener("click", () => setIdentity(root.dataset.identity === "shown" ? "covered" : "shown"));
+  // Reviewers should stay anonymized, so the eye button asks before it shows the names.
+  const reveal = $("#id-confirm");
+  $("#identity").addEventListener("click", () => {
+    if (root.dataset.identity === "shown") return setIdentity("covered");
+    if (!reveal || !reveal.showModal) return setIdentity("shown");
+    reveal.returnValue = "keep";
+    reveal.showModal();
+  });
+  if (reveal) reveal.addEventListener("close", () => { if (reveal.returnValue === "show") setIdentity("shown"); });
   $$("#blind [data-identity]").forEach((b) => b.addEventListener("click", () => setIdentity(b.dataset.identity)));
   speckle(); applyIdentity(); newTabs();
   if (root.dataset.asked === "no") $("#blind").hidden = false;
