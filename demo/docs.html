@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Nakhoda demo works</title>
+  <link rel="icon" href="helm.svg" type="image/svg+xml">
+  <script>
+    try { const t = localStorage.getItem("nakhoda-theme");
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img class="helm" src="helm.svg" alt="" width="24" height="24"><span>Nakhoda</span></a>
+      <nav class="links"><a href="./">Back to the demo</a></nav>
+    </div>
+  </header>
+  <main class="wrap docs">
+<h1>How the demo works</h1>
+<p>The demo runs a thumbnail service on a small Kubernetes cluster in Docker on your machine. Nakhoda, HPA, FastHPA and PredictiveHPA each scale their own copy of the service under the same requests. In the browser, you see the thumbnails that users get back, the requests that come back late, and the replicas that each autoscaler pays for. The page opens with the replay of our run, so there is something to watch while your own results come in.</p>
+<h2>Run it</h2>
+<p>Download the demo from the <a href="./">demo page</a>, unzip it, and run one command in its folder.</p>
+<pre class="cmd"><code>./demo.sh</code></pre>
+<p>On Windows, run <code>demo.cmd</code> instead. The demo runs on your machine, not on a server of ours. The script checks for Docker, kubectl and Python 3.12 or later, and offers to install what is missing. It then opens the demo page, which shows the runs of your machine next to ours. If your browser keeps the page from reaching your machine, the script also prints a local address. The first start builds the container images and downloads the photos of the service. We measure one autoscaler at a time, so the full results take about an hour and a half.</p>
+<h2>Stop and remove</h2>
+<p>Ctrl+C in the terminal stops the demo and its cluster. Run <code>./demo.sh</code> again to continue, and your results are still there. <code>./demo.sh down</code> removes the cluster, and <code>./demo.sh uninstall</code> also removes the container images of the demo. Then delete the folder. If the demo installed Docker for you, <code>uninstall</code> tells you how to remove it.</p>
+<h2>What we measure</h2>
+<p>The requests follow a Huawei Cloud trace from our cluster runs. We scale it down to fit on one machine and add two timed bursts. The second burst arrives after HPA has released the replicas of the first one. Before each turn, we replay the end of the trace with the autoscalers off, so that Nakhoda's forecast starts with real history. We do not count this warm-up.</p>
+<p>A request violates the service level objective (SLO) when it fails or takes longer than 250 ms. Cost is the number of replicas over time. Best config per autoscaler is selected.</p>
+<h2>Our run</h2>
+<p><img src="frontier.svg" alt="Cost and SLO violations of the four autoscalers in our run"></p>
+<p>Nakhoda has the fewest violations, about twenty times fewer than the next autoscaler. It adds replicas shortly before each burst peaks. The other autoscalers wait until the CPU use of the burst shows, and by then requests are already late. Of the autoscalers that stay under 5% violations, Nakhoda is also the cheapest. HPA holds its replicas for minutes after each burst and costs about half more. FastHPA is a little cheaper than Nakhoda but misses the limit.</p>
+<p>This demo shows how Nakhoda behaves. It does not reproduce the paper, which we measured on a cluster with many nodes. On your machine the numbers will differ from ours and can be better or worse.</p>
+  </main>
+</body>
+</html>
