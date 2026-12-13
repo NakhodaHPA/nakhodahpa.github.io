@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.896
+Cloud services add replicas when the load rises.
+
+2
+00:00:04.008 --> 00:00:09.869
+The Kubernetes autoscaler reacts to utilization, and utilization rises late in a burst.
+
+3
+00:00:09.981 --> 00:00:15.776
+New pods need about a minute to start, so requests slow down or fail.
+
+4
+00:00:15.888 --> 00:00:21.279
+To hide this delay, operators keep spare replicas for minutes after a burst.
+
+5
+00:00:21.391 --> 00:00:26.396
+These replicas cost money, and a shorter hold brings the delay back.
+
+6
+00:00:26.508 --> 00:00:35.492
+Other autoscalers react earlier, but typically one signal adds and removes their replicas. A wrong signal removes replicas that are still needed.
+
+7
+00:00:35.604 --> 00:00:39.799
+We present Nakhoda, the Persian word for a ship's captain.
+
+8
+00:00:39.911 --> 00:00:45.736
+Nakhoda adds replicas based on the fastest signal available, the growth in the requests,
+
+9
+00:00:45.848 --> 00:00:52.809
+and removes them based on the work on its pods. It unifies the two signals and bounds each one.
+
+10
+00:00:52.921 --> 00:01:04.310
+Our Lookout component turns request growth into replicas with a capacity model. A quick test spots a burst early, and an optional forecast prepares for bursts that recur.
+
+11
+00:01:04.422 --> 00:01:13.420
+Our Anchor component runs the usual heuristics on utilization. It decides when replicas leave, and the target never falls below its count.
+
+12
+00:01:13.532 --> 00:01:19.319
+So, Nakhoda releases idle replicas an order of magnitude faster than the default HPA.
+
+13
+00:01:19.431 --> 00:01:34.021
+Here are three runs from our cluster. HPA holds replicas between bursts. FastHPA, which is a faster version of HPA, releases them and then reacts late. Nakhoda, on the other hand, adds replicas as requests grow.
+
+14
+00:01:34.133 --> 00:01:41.936
+Against six autoscalers, five services, and three production traces, Nakhoda keeps violations at or below 5%,
+
+15
+00:01:42.048 --> 00:01:48.238
+and needs up to 50% fewer resources than the cheapest baseline that meets this limit.
+
+16
+00:01:48.350 --> 00:02:01.280
+Our paper, code, and a small demo that we created to run on a single machine like your laptop are all on our project page. Please feel free to check them out.
+
+17
+00:02:01.392 --> 00:02:03.461
+And thank you for your attention.
