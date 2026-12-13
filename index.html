@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nakhoda: Weathering Traffic Storms</title>
-<meta name="description" content="Nakhoda is a Kubernetes autoscaler that adds replicas on the request rate and removes them on utilization. Project page with a measured replay, the results and a local demo.">
+<meta name="description" content="Nakhoda is a Kubernetes autoscaler that adds replicas based on the fastest signal available and removes them based on the work on its pods. It unifies the two signals and bounds each one. Project page with a measured replay, the results and a local demo.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/img/helm.svg" type="image/svg+xml">
 <script>
@@ -215,7 +215,7 @@
             <tr><td>HPA, FastHPA</td><td>utilization</td><td>utilization</td></tr>
             <tr><td>KEDA, Knative</td><td>request rate</td><td>request rate</td></tr>
             <tr><td>AHPA, OptScaler, BACC</td><td>forecast</td><td>forecast</td></tr>
-            <tr class="ours"><td>Nakhoda</td><td>request growth, utilization</td><td>utilization</td></tr>
+            <tr class="ours"><td>Nakhoda</td><td>request growth, optional forecast, utilization</td><td>utilization</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,11 +226,11 @@
 <!-- ================================ DESIGN ================================ -->
 <section class="section" id="design">
   <div class="wrap">
-    <h2>Nakhoda adds replicas on requests and removes them on utilization</h2>
-    <p class="sub">The request rate shows a burst first, and utilization measures the work on the pods. We bound both signals.</p>
+    <h2>Nakhoda unifies the fastest signal and the work on the pods, and bounds each one</h2>
+    <p class="sub">The Lookout adds replicas for the growth in requests, about one control period before utilization shows a burst. The Anchor measures the work on the pods and decides when replicas leave. While requests grow, we take the larger of the two counts, and the target never falls below the Anchor's count.</p>
 
     <figure class="arch">
-      <svg viewBox="0 0 1080 372" role="img" aria-label="Architecture of Nakhoda. The Lookout turns request growth into replicas through a capacity model, the Anchor recommends replicas from utilization, the decision engine fuses both, and the policy stage writes the replica count to the Deployment.">
+      <svg viewBox="0 0 1080 372" role="img" aria-label="Architecture of Nakhoda. The Lookout turns request growth into replicas through a capacity model, the Anchor recommends replicas from utilization, the decision engine takes the larger count while requests grow and never goes below the Anchor, and the policy stage writes the replica count to the Deployment.">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs>
         <rect class="node in" x="16" y="62" width="148" height="56" rx="8"/><text class="nt" x="90" y="86" text-anchor="middle">Ingress</text><text class="ns" x="90" y="104" text-anchor="middle">request rate</text>
         <rect class="node in" x="16" y="262" width="148" height="56" rx="8"/><text class="nt" x="90" y="286" text-anchor="middle">Metrics API</text><text class="ns" x="90" y="304" text-anchor="middle">pod utilization</text>
@@ -239,12 +239,12 @@
         <rect class="node spot" x="224" y="130" width="132" height="50" rx="8"/><text class="nt" x="290" y="152" text-anchor="middle">Spotter</text><text class="ns" x="290" y="168" text-anchor="middle">onset test</text>
         <rect class="node opt" x="380" y="130" width="132" height="50" rx="8"/><text class="nt" x="446" y="152" text-anchor="middle">Forecast</text><text class="ns" x="446" y="168" text-anchor="middle">optional</text>
         <rect class="node" x="380" y="62" width="132" height="56" rx="8"/><text class="nt" x="446" y="86" text-anchor="middle">Capacity model</text><text class="ns" x="446" y="104" text-anchor="middle">rate to replicas</text>
-        <rect class="node" x="536" y="62" width="124" height="118" rx="8"/><text class="nt" x="598" y="110" text-anchor="middle">Growth</text><text class="ns" x="598" y="128" text-anchor="middle">observed</text><text class="ns" x="598" y="144" text-anchor="middle">plus forecast</text>
+        <rect class="node" x="536" y="62" width="124" height="118" rx="8"/><text class="nt" x="598" y="110" text-anchor="middle">Growth</text><text class="ns" x="598" y="128" text-anchor="middle">observed</text><text class="ns" x="598" y="144" text-anchor="middle">plus forecast</text><text class="ns" x="598" y="160" text-anchor="middle">with a cap</text>
         <rect class="group anchor" x="206" y="232" width="470" height="116" rx="12"/><text class="gt anchor" x="224" y="258">Anchor, the scaling heuristics of HPA</text>
         <rect class="node" x="224" y="266" width="132" height="56" rx="8"/><text class="nt" x="290" y="290" text-anchor="middle">Utilization ratio</text><text class="ns" x="290" y="308" text-anchor="middle">measured over target</text>
         <rect class="node" x="380" y="266" width="132" height="56" rx="8"/><text class="nt" x="446" y="290" text-anchor="middle">Tolerance</text><text class="ns" x="446" y="308" text-anchor="middle">skips small changes</text>
         <rect class="node" x="536" y="266" width="124" height="56" rx="8"/><text class="nt" x="598" y="290" text-anchor="middle">Replica count</text><text class="ns" x="598" y="308" text-anchor="middle">replicas times ratio</text>
-        <rect class="node fuse" x="724" y="150" width="128" height="72" rx="8"/><text class="nt" x="788" y="180" text-anchor="middle">Decision engine</text><text class="ns" x="788" y="198" text-anchor="middle">fuses both paths</text>
+        <rect class="node fuse" x="724" y="150" width="128" height="72" rx="8"/><text class="nt" x="788" y="180" text-anchor="middle">Decision engine</text><text class="ns" x="788" y="198" text-anchor="middle">unifies, bounds</text>
         <rect class="node" x="892" y="150" width="76" height="72" rx="8"/><text class="nt" x="930" y="180" text-anchor="middle">Policy</text><text class="ns" x="930" y="198" text-anchor="middle">bounds</text>
         <rect class="node in" x="1000" y="150" width="68" height="72" rx="8"/><text class="nt" x="1034" y="180" text-anchor="middle">Scale</text><text class="ns" x="1034" y="198" text-anchor="middle">replicas</text>
         <path class="flow" d="M164 90H222" marker-end="url(#ah)"/>
@@ -268,7 +268,7 @@
     <div class="crew">
       <article class="card c-lookout">
         <h3>Lookout</h3>
-        <p>The Lookout turns request growth into replicas with a capacity model of the service. It adds the growth since the last period, so a constant model error cancels out.</p>
+        <p>The Lookout turns request growth into replicas with a capacity model, profiled once and corrected at run time. It adds the growth since the last period, so a constant model error cancels out, and a cap stops successive periods from counting the same growth twice.</p>
       </article>
       <article class="card c-spotter">
         <h3>Spotter</h3>
@@ -276,11 +276,11 @@
       </article>
       <article class="card c-anchor">
         <h3>Anchor</h3>
-        <p>The Anchor runs the usual scaling heuristics on utilization and decides when replicas leave. We therefore release idle replicas an order of magnitude faster than HPA.</p>
+        <p>The Anchor is our port of HPA's replica calculator on measured utilization. The target never falls below its count, so with a wrong capacity model or a lost request rate we keep scaling on utilization. Because the Anchor decides when replicas leave, a 30 s window replaces HPA's five minutes.</p>
       </article>
       <article class="card c-forecast">
         <h3>Forecast</h3>
-        <p>When bursts recur, an optional forecast with calibrated upper bounds requests replicas ahead of them.</p>
+        <p>When bursts recur, an optional probabilistic forecast covers the time new pods need to start. Split conformal margins calibrate its upper bound, and a violation-rate reserve lets it add replicas only while the service needs them.</p>
       </article>
     </div>
 
